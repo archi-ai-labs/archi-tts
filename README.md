@@ -1,10 +1,54 @@
-# archi-tts
+<h1 align="center"><img src="docs/media/banner.jpg" alt="archi-tts: lồng tiếng tiếng Việt, chạy ngay trên máy Mac" width="100%"></h1>
+
+<p align="center">
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/github/v/tag/archi-ai-labs/archi-tts?label=version&color=3a4a8c&labelColor=121a40" alt="Phiên bản mới nhất"></a>
+  <a href="https://github.com/archi-ai-labs/archi-tts/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/archi-ai-labs/archi-tts/validate.yml?label=CI&labelColor=121a40" alt="Trạng thái CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3a4a8c?labelColor=121a40" alt="Giấy phép MIT"></a>
+  <img src="https://img.shields.io/badge/macOS-Apple%20Silicon-3a4a8c?logo=apple&logoColor=white&labelColor=121a40" alt="Chạy trên Mac Apple Silicon">
+  <img src="https://img.shields.io/badge/Python-3.11-3a4a8c?logo=python&logoColor=white&labelColor=121a40" alt="Python 3.11">
+  <a href="#cài-đặt-claude-code"><img src="https://img.shields.io/badge/Claude%20Code-plugin-3a4a8c?labelColor=121a40" alt="Plugin cho Claude Code"></a>
+  <a href="#tools"><img src="https://img.shields.io/badge/MCP-8%20tools-3a4a8c?labelColor=121a40" alt="Server MCP, 8 tool"></a>
+</p>
+
+<table align="center">
+  <tr>
+    <td align="center" width="25%"><h3>15</h3><sub>giọng Bắc có sẵn</sub></td>
+    <td align="center" width="25%"><h3>~4&nbsp;phút</h3><sub>cho 15 phút audio (M1&nbsp;Pro)</sub></td>
+    <td align="center" width="25%"><h3>Offline</h3><sub>chữ không rời khỏi máy</sub></td>
+    <td align="center" width="25%"><h3>1.3&nbsp;GB</h3><sub>bản lite, tự cài</sub></td>
+  </tr>
+</table>
 
 TTS tiếng Việt (giọng Bắc) chạy hoàn toàn trên máy, dùng để lồng tiếng video, gọi qua MCP.
 
 - **Giọng có sẵn**: VieNeu-TTS v3 Turbo, 15 giọng Bắc. Nhanh (~4 phút cho 15 phút audio trên M1 Pro), nhưng không đổi được cảm xúc và đôi khi sai thanh điệu.
 - **Giọng clone** (chỉ bản full): OmniVoice (bản fine-tune tiếng Việt `danhcao/v-omnivoice`). Mỗi cảm xúc một clip tham chiếu 3–10s. Chậm hơn (~40 phút cho 15 phút audio) nhưng ít lỗi thanh điệu nhất trong benchmark.
 - Xuất WAV 48 kHz (−16 LUFS), MP3 và SRT vào `~/archi-tts-output/<tên>/`.
+
+## Video hướng dẫn
+
+[![Video hướng dẫn archi-tts: bấm để xem (68 giây, có lời đọc và nhạc nền)](docs/media/archi-tts-guide.jpg)](docs/media/archi-tts-guide.mp4)
+
+Bấm ảnh để xem video 68 giây có tiếng. Lời đọc do chính archi-tts tạo (giọng Ngọc Huyền), nhạc nền soạn bằng code. Video dựng bằng [Remotion](https://www.remotion.dev) trong thư mục [`video/`](video/).
+
+## Bắt đầu trong 3 bước
+
+**1. Cài plugin.** Nói với Claude Code: *"Cài plugin archi-tts từ https://github.com/archi-ai-labs/archi-tts"*. Mở phiên mới là có bản lite (15 giọng). Chi tiết ở mục [Cài đặt](#cài-đặt-claude-code).
+
+![Cài plugin archi-tts trong Claude Code](docs/media/install.gif)
+
+**2. Nhờ Claude đọc.** Đưa câu cần đọc và tên giọng, Claude gọi tool `speak` rồi trả file MP3 kèm phụ đề SRT.
+
+> Đọc giúp mình câu "Chào mừng các bạn quay lại kênh!" bằng giọng Ngọc Huyền, gửi file MP3.
+
+![Claude gọi archi-tts và trả về file MP3, SRT](docs/media/ask-claude.gif)
+
+**3. Nghe thử trên trang web.** Mở http://127.0.0.1:8770 (xem mục [Web thử giọng](#web-thử-giọng)):
+
+| Chọn giọng | Đọc thử | Kịch bản và prompt |
+|---|---|---|
+| ![Mở menu giọng, tìm "kể", nghe mẫu rồi chọn Ngọc Linh](docs/media/voice-picker.gif) | ![Gõ câu, chọn tốc độ Nhanh, bấm Đọc thử, nghe bản đọc](docs/media/try-voice.gif) | ![Thêm vào kịch bản, rồi chép prompt cho Claude](docs/media/script-prompt.gif) |
+| Bấm tên giọng, gõ để tìm (không dấu cũng được), bấm loa để nghe mẫu. | Gõ câu, chỉnh tốc độ, cao độ, âm lượng, bấm **Đọc thử** (⌘↵). | Bấm **+** để gom câu thành kịch bản nhiều giọng, rồi **Sao chép prompt** dán cho Claude. |
 
 Kết quả so sánh 4 engine nằm trong `bench/` (mở `bench/results/index.html` qua `python3 -m http.server --directory bench`).
 
@@ -95,13 +139,16 @@ Mỗi client stdio tự khởi động một server riêng, mỗi server giữ ~
 
 Mở **http://127.0.0.1:8770**. Không cần chạy server riêng: chính server MCP `archi-tts` (do Claude Code/Claude Desktop tự bật, hoặc `archi-tts --http`) phục vụ luôn trang này, dùng chung model và hàng đợi với các tool MCP. Đổi cổng bằng `--web-port` hoặc `ARCHI_TTS_WEB_PORT`, `0` để tắt. Nếu có nhiều server MCP cùng chạy, chỉ server đầu tiên mở web, các server sau bỏ qua.
 
-Một trang, đi từ trên xuống:
+Một cột, từ trên xuống:
 
-1. Nhập câu (bấm "Máy sẽ đọc thành gì?" để xem số, ngày, viết tắt được đọc thế nào).
-2. Chọn giọng: đổi giọng là tự phát file mẫu có sẵn (bấm 🔈 để nghe lại), không cần tạo. Mẫu VieNeu nằm ở `voices/samples/`, tạo lại bằng `uv run python scripts/make_samples.py --force`; giọng clone phát clip tham chiếu của cảm xúc đang chọn.
-3. Chọn cảm xúc, tốc độ, giọng trầm/cao, âm lượng bằng nút bấm; "Chỉnh chi tiết" có thanh trượt.
-4. Bấm **Đọc thử**. Mỗi bản nghe thử có nút "+ Thêm vào kịch bản" để ghép nhiều giọng.
-5. Phần **Prompt cho Claude** tự cập nhật theo lựa chọn (một giọng → `speak`, kịch bản → `synthesize_script`), bấm Copy rồi dán vào Claude. Tag sinh ra được kiểm tra parse ngược trong `tests/test_web_prompt.py`.
+1. **Chọn giọng**: bấm tên giọng để mở menu. Gõ để tìm (không dấu cũng khớp, ví dụ "ke chuyen"), lọc Clone / Nữ / Nam, bấm 🔈 để nghe mẫu có sẵn. Bàn phím: ↓ vào danh sách, Enter chọn, Esc đóng. Giọng đang chọn được giữ trên URL (`?voice=`). Mẫu VieNeu nằm ở `voices/samples/`, tạo lại bằng `uv run python scripts/make_samples.py --force`; giọng clone phát clip tham chiếu của cảm xúc đang chọn.
+2. **Gõ câu** (tối đa 800 ký tự; "Máy đọc thành gì?" cho xem số, ngày, viết tắt được đọc thế nào).
+3. **Cảm xúc** (chỉ giọng clone), **tốc độ, cao độ, âm lượng** bằng nút bấm; "Tinh chỉnh và mẹo" có thanh trượt.
+4. Bấm **Đọc thử** (⌘↵). Bản đọc hiện ở tab **Bản đã đọc**, có sóng âm để tua, nút tải và nút **+** để thêm vào kịch bản.
+5. Tab **Kịch bản**: ghép nhiều câu, nhiều giọng; "Nghe cả kịch bản" dựng cả bài.
+6. Tab **Dùng với Claude**: prompt tự cập nhật theo lựa chọn (câu đang soạn → `speak`, kịch bản → `synthesize_script`), bấm **Sao chép prompt** rồi dán vào Claude. Tag sinh ra được kiểm tra parse ngược trong `tests/test_web_prompt.py`.
+
+Giao diện theo nhận diện Archi AI Labs "Nhuộm chàm" (`brand/`, quyết định thiết kế ở `DESIGN.md`).
 
 ## Tools
 
@@ -187,6 +234,8 @@ uv run python scripts/mcp_smoke.py    # end-to-end qua MCP stdio (cần model)
 ARCHI_TTS_HOME=~/.archi-tts/home uv run python scripts/control_check.py   # các script đo cần giọng clone
 ARCHI_TTS_SMOKE_CMD=bin/archi-tts-mcp uv run python scripts/mcp_smoke.py   # qua launcher của plugin
 ```
+
+Video hướng dẫn và ảnh GIF trong README dựng lại từ thư mục `video/` (Remotion), xem [`video/README.md`](video/README.md).
 
 ### Nhánh và phát hành
 

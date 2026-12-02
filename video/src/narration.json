@@ -1,0 +1,72 @@
+{
+  "intro": {
+    "text": "Đây là archi-tts: lồng tiếng tiếng Việt, chạy ngay trên máy Mac của bạn.",
+    "spoken": "Đây là a-chi ti ti ét: lồng tiếng tiếng Việt, chạy ngay trên máy Mác của bạn.",
+    "voice": "ngoc_huyen",
+    "seconds": 4.04,
+    "file": "narration/intro.wav"
+  },
+  "install": {
+    "text": "Bước một: nói với Claude Code, cài plugin archi-tts. Mở phiên mới là dùng được, có sẵn 15 giọng đọc.",
+    "spoken": "Bước một: nói với Claude Code, cài pờ-lắc-in a-chi ti ti ét. Mở phiên mới là dùng được, có sẵn mười lăm giọng đọc.",
+    "voice": "ngoc_huyen",
+    "seconds": 6.59,
+    "file": "narration/install.wav"
+  },
+  "claude": {
+    "text": "Bước hai: nhờ Claude lồng tiếng. Đưa câu cần đọc, chọn giọng, Claude trả về file MP3 kèm phụ đề.",
+    "spoken": "Bước hai: nhờ Claude lồng tiếng. Đưa câu cần đọc, chọn giọng, Claude trả về file em pê ba kèm phụ đề.",
+    "voice": "ngoc_huyen",
+    "seconds": 5.6,
+    "file": "narration/claude.wav"
+  },
+  "open": {
+    "text": "Muốn nghe thử trước, hãy mở trang Thử giọng đọc ngay trên trình duyệt.",
+    "spoken": "Muốn nghe thử trước, hãy mở trang Thử giọng đọc ngay trên trình duyệt.",
+    "voice": "ngoc_huyen",
+    "seconds": 3.26,
+    "file": "narration/open.wav"
+  },
+  "picker": {
+    "text": "Bấm vào tên giọng để mở menu. Gõ để tìm, bấm loa để nghe mẫu.",
+    "spoken": "Bấm vào tên giọng để mở menu. Gõ để tìm, bấm loa để nghe mẫu.",
+    "voice": "ngoc_huyen",
+    "seconds": 3.73,
+    "file": "narration/picker.wav"
+  },
+  "text": {
+    "text": "Gõ câu cần đọc, rồi chỉnh tốc độ, cao độ và âm lượng.",
+    "spoken": "Gõ câu cần đọc, rồi chỉnh tốc độ, cao độ và âm lượng.",
+    "voice": "ngoc_huyen",
+    "seconds": 3.06,
+    "file": "narration/text.wav"
+  },
+  "speak": {
+    "text": "Bấm Đọc thử. Vài giây sau đã có bản nghe, kèm sóng âm để tua.",
+    "spoken": "Bấm Đọc thử. Vài giây sau đã có bản nghe, kèm sóng âm để tua.",
+    "voice": "ngoc_huyen",
+    "seconds": 3.58,
+    "file": "narration/speak.wav"
+  },
+  "script": {
+    "text": "Bấm dấu cộng để gom nhiều câu, nhiều giọng thành một kịch bản.",
+    "spoken": "Bấm dấu cộng để gom nhiều câu, nhiều giọng thành một kịch bản.",
+    "voice": "ngoc_huyen",
+    "seconds": 3.21,
+    "file": "narration/script.wav"
+  },
+  "prompt": {
+    "text": "Ưng rồi thì chép prompt, dán vào Claude để lồng tiếng cả video.",
+    "spoken": "Ưng rồi thì chép pờ-rom, dán vào Claude để lồng tiếng cả video.",
+    "voice": "ngoc_huyen",
+    "seconds": 3.52,
+    "file": "narration/prompt.wav"
+  },
+  "outro": {
+    "text": "archi-tts, của Archi AI Labs. Cài ngay để thử nhé!",
+    "spoken": "A-chi ti ti ét, của A-chi Ây Ai Láp. Cài ngay để thử nhé!",
+    "voice": "ngoc_huyen",
+    "seconds": 3.52,
+    "file": "narration/outro.wav"
+  }
+}

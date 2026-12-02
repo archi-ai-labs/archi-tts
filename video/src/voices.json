@@ -1,0 +1,121 @@
+[
+ {
+  "id": "ngoc_huyen",
+  "name": "Ngọc Huyền",
+  "gender": "nữ",
+  "engine": "vieneu",
+  "style": "tự nhiên"
+ },
+ {
+  "id": "truc_ly",
+  "name": "Trúc Ly",
+  "gender": "nữ",
+  "engine": "vieneu",
+  "style": "tự nhiên"
+ },
+ {
+  "id": "doan_trang",
+  "name": "Đoan Trang",
+  "gender": "nữ",
+  "engine": "vieneu",
+  "style": "tự nhiên"
+ },
+ {
+  "id": "mai_anh",
+  "name": "Mai Anh",
+  "gender": "nữ",
+  "engine": "vieneu",
+  "style": "tin tức"
+ },
+ {
+  "id": "ngoc_linh",
+  "name": "Ngọc Linh",
+  "gender": "nữ",
+  "engine": "vieneu",
+  "style": "kể chuyện"
+ },
+ {
+  "id": "quynh_anh",
+  "name": "Quỳnh Anh",
+  "gender": "nữ",
+  "engine": "vieneu",
+  "style": "đọc truyện"
+ },
+ {
+  "id": "pham_tuyen",
+  "name": "Phạm Tuyên",
+  "gender": "nam",
+  "engine": "vieneu",
+  "style": "tự nhiên"
+ },
+ {
+  "id": "hai_dang",
+  "name": "Hải Đăng",
+  "gender": "nam",
+  "engine": "vieneu",
+  "style": "tự nhiên"
+ },
+ {
+  "id": "xuan_vinh",
+  "name": "Xuân Vĩnh",
+  "gender": "nam",
+  "engine": "vieneu",
+  "style": "tự nhiên"
+ },
+ {
+  "id": "quoc_tuan",
+  "name": "Quốc Tuấn",
+  "gender": "nam",
+  "engine": "vieneu",
+  "style": "tự nhiên"
+ },
+ {
+  "id": "adam_bua",
+  "name": "Adam bựa",
+  "gender": "nam",
+  "engine": "vieneu",
+  "style": "tự nhiên, hài hước"
+ },
+ {
+  "id": "minh_duc",
+  "name": "Minh Đức",
+  "gender": "nam",
+  "engine": "vieneu",
+  "style": "tin tức"
+ },
+ {
+  "id": "thien_minh",
+  "name": "Thiện Minh",
+  "gender": "nam",
+  "engine": "vieneu",
+  "style": "kể chuyện"
+ },
+ {
+  "id": "thanh_binh",
+  "name": "Thanh Bình",
+  "gender": "nam",
+  "engine": "vieneu",
+  "style": "kể chuyện"
+ },
+ {
+  "id": "thien_tam_duc",
+  "name": "Thiền Tâm Đức",
+  "gender": "nam",
+  "engine": "vieneu",
+  "style": "kể chuyện"
+ },
+ {
+  "id": "kore",
+  "name": "Kore",
+  "gender": "nữ",
+  "engine": "omnivoice",
+  "style": null
+ },
+ {
+  "id": "charon",
+  "name": "Charon",
+  "gender": "nam",
+  "engine": "omnivoice",
+  "style": null
+ }
+]
