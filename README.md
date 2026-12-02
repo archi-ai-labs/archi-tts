@@ -155,16 +155,79 @@ Giao diện theo nhận diện Archi AI Labs "Nhuộm chàm" (`brand/`, quyết 
 
 ## Tools
 
-| Tool | Việc |
-|---|---|
-| `list_voices` | Danh sách giọng, engine, cảm xúc có clip |
-| `speak` | Một đoạn ngắn (≤800 ký tự), một giọng → file |
-| `synthesize_script` | Kịch bản nhiều giọng → job chạy nền, trả `job_id` |
-| `job_status` | Tiến độ, ETA, đường dẫn file khi xong |
-| `preview_voice` | Nghe thử một giọng |
-| `check_text` | Xem mỗi engine sẽ đọc văn bản thành gì (số, ngày, viết tắt, từ điển) |
-| `add_lexicon_entry` | Dạy cách đọc một từ, chung hoặc riêng từng engine (ghi vào `lexicon.yaml`) |
-| `add_voice` | Thêm giọng clone / clip cảm xúc từ file audio |
+| Tool | Việc | Tham số (in đậm là bắt buộc) |
+|---|---|---|
+| `list_voices` | Danh sách giọng, engine, cảm xúc có clip | không có |
+| `speak` | Một đoạn ngắn (≤800 ký tự), một giọng → file. Chờ tối đa 50 s rồi trả job | **`text`**, `voice`, `emotion`, `speed` (0.5–2), `pitch` (−6..6 nửa cung), `volume` (−12..12 dB), `output_name` |
+| `synthesize_script` | Kịch bản nhiều giọng → job chạy nền, trả `job_id` | **`script`**, `output_name`, `wait_seconds` (≤50, mặc định 30) |
+| `job_status` | Tiến độ, ETA, đường dẫn file khi xong | **`job_id`**, `wait_seconds` (≤50) |
+| `preview_voice` | Nghe thử một giọng | **`voice`**, `emotion`, `text` |
+| `check_text` | Xem mỗi engine sẽ đọc văn bản thành gì (số, ngày, viết tắt, từ điển) | **`text`** |
+| `add_lexicon_entry` | Dạy cách đọc một từ, chung hoặc riêng từng engine (ghi vào `lexicon.yaml`) | **`word`**, **`reading`**, `engine` (`vieneu` \| `omnivoice`) |
+| `add_voice` | Thêm giọng clone / clip cảm xúc từ file audio (bản full) | **`voice_id`**, **`audio_path`**, `transcript`, `emotion`, `name`, `gender` |
+
+`speak`, `synthesize_script`, `job_status` và `preview_voice` trả cùng một dạng job:
+
+```json
+{"job_id": "3f9c2a1b", "name": "speak", "status": "done",
+ "result": {"wav": "~/archi-tts-output/<tên>/<tên>.wav", "mp3": "…", "srt": "…", "duration_s": 3.19}}
+```
+
+`status` là `queued` → `running` → `done` (hoặc `error`, kèm `error`). Tham số sai trả `{"error": "…"}` bằng tiếng Việt.
+
+## Gọi từ ứng dụng của bạn
+
+Script, app hay tool tự viết chạy trên cùng máy gọi được archi-tts theo hai cách. Cả hai dùng chung model đã nạp và chung hàng đợi với Claude, nên không tốn thêm RAM.
+
+| Cách | Địa chỉ | Hợp khi |
+|---|---|---|
+| **MCP** (nên dùng) | `http://127.0.0.1:8766/mcp` | Muốn đủ 8 tool ở trên, ổn định qua các bản cập nhật. Cần thư viện MCP (Python `mcp` ≥ 2.3, Node `@modelcontextprotocol/sdk`) |
+| **API JSON của trang web** | `http://127.0.0.1:8770` | Chỉ cần đọc thử nhanh, không muốn cài thư viện. Đây là API của trang Thử giọng, có thể đổi khi trang đổi |
+
+### Qua MCP
+
+Bật server HTTP chạy nền một lần (LaunchAgent, tự chạy khi bật máy): `./install.sh --http`. Rồi:
+
+```python
+import json
+from mcp import Client
+
+async with Client("http://127.0.0.1:8766/mcp") as client:
+    res = await client.call_tool("speak", {"text": "Xin chào các bạn", "voice": "ngoc_huyen"})
+    job = json.loads(res.content[0].text)  # {"job_id": …, "status": "done", "result": {"wav": …, "mp3": …, "srt": …}}
+```
+
+Kết quả mỗi tool là một khối chữ JSON (`content[0].text`).
+
+Bản đầy đủ (lấy danh sách giọng, chờ job xếp hàng, in đường dẫn file) ở [`examples/mcp_client.py`](examples/mcp_client.py):
+
+```bash
+uv run examples/mcp_client.py "Xin chào các bạn" --voice ngoc_huyen
+```
+
+### Qua API JSON (cổng 8770)
+
+| Gọi | Gửi | Nhận |
+|---|---|---|
+| `GET /api/voices` | | `default_voice`, `edition`, `voices` |
+| `POST /api/speak` | `text` (≤800), `voice`, `emotion`, `speed`, `pitch`, `volume` | job (`job_id`, `status`) |
+| `POST /api/script` | `script`, `output_name` | job |
+| `GET /api/jobs/<job_id>` | | job; khi `done` có thêm `wav_url`, `mp3_url`, `srt_url` để tải |
+| `POST /api/check` | `text` | máy sẽ đọc câu thành gì |
+
+```bash
+curl -s -X POST http://127.0.0.1:8770/api/speak -H 'Content-Type: application/json' -d '{"text":"Xin chào các bạn","voice":"ngoc_huyen"}'
+```
+
+Rồi gọi `GET /api/jobs/<job_id>` mỗi giây tới khi `status` là `done`, tải file ở `http://127.0.0.1:8770` + `wav_url`. Lỗi trả HTTP 400 kèm `{"error": "…"}`. Ví dụ chỉ dùng thư viện chuẩn của Python: [`examples/web_api.py`](examples/web_api.py).
+
+### Cần biết
+
+- **Server phải đang chạy.** Cổng 8770 chỉ mở khi có một server archi-tts chạy: do Claude Code / Claude Desktop bật, hoặc `./install.sh --http`. Có nhiều server thì chỉ server đầu tiên mở cổng 8770.
+- **Chỉ trên máy này.** Server nghe ở `127.0.0.1`, không có mật khẩu; máy khác trong mạng không gọi được.
+- **Mỗi lúc đọc một việc.** Job của bạn xếp hàng chung với Claude; `speak` trả về `queued` nếu đang có việc khác, khi đó hỏi `job_status`.
+- **App web gọi thẳng từ trình duyệt sẽ bị chặn** (chưa bật CORS). Gọi từ phần backend của app (Python, Node, Swift…).
+- File nằm ở `~/archi-tts-output/<tên>/`. Server khởi động lại thì mất danh sách job, file đã xuất vẫn còn.
 
 ## Kịch bản
 
