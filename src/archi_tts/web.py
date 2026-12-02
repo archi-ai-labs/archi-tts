@@ -158,7 +158,8 @@ async def api_voices(_: Request) -> Response:
         d["sample"] = _ref_url(sample) if sample.exists() else None
         out.append(d)
     loaded = {k: e.loaded for k, e in engines.items()}
-    return JSONResponse({"default_voice": registry.default, "voices": out, "engines_loaded": loaded})
+    return JSONResponse({"default_voice": registry.default, "voices": out, "engines_loaded": loaded,
+                         "edition": config.edition()})
 
 
 async def api_check(request: Request) -> Response:
