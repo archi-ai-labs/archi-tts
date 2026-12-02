@@ -30,9 +30,9 @@ TTS tiếng Việt (giọng Bắc) chạy hoàn toàn trên máy, dùng để l�
 
 ## Video hướng dẫn
 
-[![Video hướng dẫn archi-tts: bấm để xem (68 giây, có lời đọc và nhạc nền)](docs/media/archi-tts-guide.jpg)](docs/media/archi-tts-guide.mp4)
+https://github.com/user-attachments/assets/f9c7b2eb-a562-43ad-b305-72af0dcb5bf5
 
-Bấm ảnh để xem video 68 giây có tiếng. Lời đọc do chính archi-tts tạo (giọng Ngọc Huyền), nhạc nền soạn bằng code. Video dựng bằng [Remotion](https://www.remotion.dev) trong thư mục [`video/`](video/).
+Video 68 giây, bật tiếng để nghe lời đọc. Không phát được thì tải [bản MP4 trong repo](docs/media/archi-tts-guide.mp4?raw=true). Lời đọc do chính archi-tts tạo (giọng Ngọc Huyền), nhạc nền soạn bằng code. Video dựng bằng [Remotion](https://www.remotion.dev) trong thư mục [`video/`](video/).
 
 ## Bắt đầu trong 3 bước
 
