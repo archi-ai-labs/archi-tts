@@ -63,6 +63,31 @@ code { font-family: var(--mono); font-size: var(--t-sm); background: var(--raise
 .brand .bt b { font-size: 15px; font-weight: 700; white-space: nowrap; }
 h1 { white-space: nowrap; }
 .brand .bt span { font-size: 11px; color: var(--muted); }
+.top .gh { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 var(--s3);
+  border: 1px solid var(--line); border-radius: var(--r); color: var(--ink); text-decoration: none; font-size: var(--t-md); font-weight: 600; }
+.top .gh:hover { background: var(--hover); border-color: var(--line-strong); }
+.top .gh .i { width: 18px; height: 18px; }
+/* Site footer: full width. The lab on the left, four columns of links on the right (muted headings, plain links). */
+.site-foot { border-top: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 55%, transparent); }
+.sf-in { max-width: 1200px; margin: 0 auto; padding: 56px var(--s6) var(--s6);
+  display: grid; grid-template-columns: minmax(0, 1fr) repeat(2, minmax(160px, auto)); gap: var(--s6) 96px; }
+.sf-logo { display: inline-flex; align-items: center; gap: var(--s3); color: var(--ink); text-decoration: none; font-size: 26px; font-weight: 700;
+  letter-spacing: -.01em; border-radius: var(--r); }
+.sf-logo svg { width: 44px; height: 44px; flex: none; }
+.sf-brand p { margin: var(--s3) 0 var(--s4); color: var(--muted); font-size: var(--t-md); }
+.sf-star { display: inline-flex; align-items: center; gap: var(--s2); height: 40px; padding: 0 var(--s4); border: 1px solid var(--line-strong);
+  border-radius: var(--r); color: var(--ink); text-decoration: none; font-size: var(--t-md); font-weight: 600; }
+.sf-star:hover { background: var(--hover); }
+.sf-col h2 { margin: 0 0 var(--s3); font-size: var(--t-md); font-weight: 500; color: var(--muted); }
+.sf-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s1); }
+.sf-col a { display: inline-flex; align-items: center; min-height: 28px; color: var(--ink); text-decoration: none; font-size: var(--t-md); }
+.sf-col a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sf-base { max-width: 1200px; margin: 0 auto; padding: var(--s4) var(--s6) var(--s5); border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s5); color: var(--muted); font-size: var(--t-sm); }
+@media (max-width: 960px) {
+  .sf-in { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6) var(--s5); }
+  .sf-brand { grid-column: 1 / -1; }
+}
 .top .div { width: 1px; height: 24px; background: var(--line); }
 .badge { white-space: nowrap; font-size: var(--t-sm); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 var(--s2); }
 
@@ -226,10 +251,11 @@ pre.prompt { margin: 0; background: var(--bg); border-radius: 10px; padding: var
 .alert .grow { flex: 1; }
 .warnline { display: flex; gap: var(--s1); color: var(--warn); font-size: var(--t-sm); }
 
-/* Ripple: rings leave the play button when a take starts playing (status: this one is playing). */
-.ripple { position: fixed; z-index: -1; pointer-events: none; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%;
-  border: 1.5px solid var(--accent); opacity: 0; animation: ripple 1.6s var(--ease-enter) forwards; }
-@keyframes ripple { 0% { opacity: .45; transform: scale(1); } 100% { opacity: 0; transform: scale(12); } }
+/* Ripple: one ring leaves the play button when a take starts playing (status: this one is playing).
+   Kept to the button's own size: a page-wide ring read as a celebration ("hơi to quá đà"). */
+.ripple { position: fixed; z-index: 5; pointer-events: none; border-radius: 50%;
+  border: 1.5px solid var(--accent); opacity: 0; animation: ripple .6s var(--ease-enter) forwards; }
+@keyframes ripple { 0% { opacity: .5; transform: scale(1); } 100% { opacity: 0; transform: scale(1.8); } }
 
 /* Phone: primary action within thumb reach */
 @media (max-width: 640px) {
@@ -244,12 +270,16 @@ pre.prompt { margin: 0; background: var(--bg); border-radius: 10px; padding: var
   .tabs [role=tab] > svg { display: none; }
   .foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; margin: 0; padding: var(--s3) var(--s4); background: var(--panel); }
   .foot .btn.primary { flex: 1; }
+  .sf-in { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: var(--s6) var(--s4) var(--s5); gap: var(--s5) var(--s4); }
+  .sf-base { padding: var(--s4) var(--s4) 104px; }
   .take { grid-template-columns: auto minmax(0, 1fr); }
   .acts { grid-row: auto; grid-column: 1 / -1; justify-content: flex-end; }
 }
 /* Narrow phones: icon-only brand and check button (the label stays for screen readers). */
 @media (max-width: 400px) {
   .brand .bt { display: none; }
+  .top .gh { width: 34px; padding: 0; justify-content: center; }
+  .top .gh span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   #btn-check { width: 44px; padding: 0; }
   #btn-check .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
@@ -263,6 +293,7 @@ pre.prompt { margin: 0; background: var(--bg); border-radius: 10px; padding: var
 </head>
 <body>
 <!-- Brand icon, written by brand/build.py from the same source as the files in brand/. -->
+<template id="lab-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Archi AI Labs"><path fill="#e0a73a" d="M29.75 5h4.5v2.25h-4.5zM5 29.75h2.25v2.25h-2.25zM56.75 29.75h2.25v2.25h-2.25zM5 32h2.25v2.25h-2.25zM56.75 32h2.25v2.25h-2.25zM29.75 56.75h4.5v2.25h-4.5z"/><path fill="#8fa3e0" d="M27.5 7.25h2.25v2.25h-2.25zM34.25 7.25h2.25v2.25h-2.25zM25.25 9.5h2.25v2.25h-2.25zM32 9.5h2.25v2.25h-2.25zM36.5 9.5h2.25v2.25h-2.25zM23 11.75h2.25v2.25h-2.25zM38.75 11.75h2.25v2.25h-2.25zM20.75 14h2.25v2.25h-2.25zM41 14h2.25v2.25h-2.25zM18.5 16.25h2.25v2.25h-2.25zM43.25 16.25h2.25v2.25h-2.25zM16.25 18.5h2.25v2.25h-2.25zM45.5 18.5h2.25v2.25h-2.25zM14 20.75h2.25v2.25h-2.25zM47.75 20.75h2.25v2.25h-2.25zM11.75 23h2.25v2.25h-2.25zM45.5 23h2.25v2.25h-2.25zM50 23h2.25v2.25h-2.25zM9.5 25.25h2.25v2.25h-2.25zM47.75 25.25h2.25v2.25h-2.25zM52.25 25.25h2.25v2.25h-2.25zM7.25 27.5h2.25v2.25h-2.25zM50 27.5h2.25v2.25h-2.25zM54.5 27.5h2.25v2.25h-2.25zM52.25 29.75h2.25v2.25h-2.25zM9.5 32h2.25v2.25h-2.25zM7.25 34.25h2.25v2.25h-2.25zM11.75 34.25h2.25v2.25h-2.25zM54.5 34.25h2.25v2.25h-2.25zM9.5 36.5h2.25v2.25h-2.25zM14 36.5h2.25v2.25h-2.25zM52.25 36.5h2.25v2.25h-2.25zM11.75 38.75h2.25v2.25h-2.25zM16.25 38.75h2.25v2.25h-2.25zM50 38.75h2.25v2.25h-2.25zM14 41h2.25v2.25h-2.25zM18.5 41h2.25v2.25h-2.25zM47.75 41h2.25v2.25h-2.25zM16.25 43.25h2.25v2.25h-2.25zM45.5 43.25h2.25v2.25h-2.25zM18.5 45.5h2.25v2.25h-2.25zM43.25 45.5h2.25v2.25h-2.25zM20.75 47.75h2.25v2.25h-2.25zM41 47.75h2.25v2.25h-2.25zM23 50h2.25v2.25h-2.25zM27.5 50h2.25v2.25h-2.25zM38.75 50h2.25v2.25h-2.25zM25.25 52.25h2.25v2.25h-2.25zM29.75 52.25h2.25v2.25h-2.25zM36.5 52.25h2.25v2.25h-2.25zM27.5 54.5h2.25v2.25h-2.25zM34.25 54.5h2.25v2.25h-2.25z"/><path fill="#121a40" d="M29.75 7.25h4.5v2.25h-4.5zM27.5 9.5h4.5v2.25h-4.5zM34.25 9.5h2.25v2.25h-2.25zM25.25 11.75h13.5v2.25h-13.5zM23 14h4.5v2.25h-4.5zM36.5 14h4.5v2.25h-4.5zM20.75 16.25h4.5v2.25h-4.5zM38.75 16.25h4.5v2.25h-4.5zM18.5 18.5h4.5v2.25h-4.5zM29.75 18.5h4.5v2.25h-4.5zM41 18.5h4.5v2.25h-4.5zM16.25 20.75h4.5v2.25h-4.5zM29.75 20.75h4.5v2.25h-4.5zM43.25 20.75h4.5v2.25h-4.5zM14 23h9v2.25h-9zM29.75 23h4.5v2.25h-4.5zM41 23h4.5v2.25h-4.5zM47.75 23h2.25v2.25h-2.25zM11.75 25.25h11.25v2.25h-11.25zM29.75 25.25h4.5v2.25h-4.5zM41 25.25h6.75v2.25h-6.75zM50 25.25h2.25v2.25h-2.25zM9.5 27.5h13.5v2.25h-13.5zM29.75 27.5h4.5v2.25h-4.5zM41 27.5h9v2.25h-9zM52.25 27.5h2.25v2.25h-2.25zM7.25 29.75h15.75v2.25h-15.75zM41 29.75h11.25v2.25h-11.25zM54.5 29.75h2.25v2.25h-2.25zM7.25 32h2.25v2.25h-2.25zM11.75 32h11.25v2.25h-11.25zM41 32h15.75v2.25h-15.75zM9.5 34.25h2.25v2.25h-2.25zM14 34.25h9v2.25h-9zM29.75 34.25h4.5v2.25h-4.5zM41 34.25h13.5v2.25h-13.5zM11.75 36.5h2.25v2.25h-2.25zM16.25 36.5h6.75v2.25h-6.75zM29.75 36.5h4.5v2.25h-4.5zM41 36.5h11.25v2.25h-11.25zM14 38.75h2.25v2.25h-2.25zM18.5 38.75h4.5v2.25h-4.5zM29.75 38.75h4.5v2.25h-4.5zM41 38.75h9v2.25h-9zM16.25 41h2.25v2.25h-2.25zM20.75 41h2.25v2.25h-2.25zM29.75 41h4.5v2.25h-4.5zM41 41h6.75v2.25h-6.75zM18.5 43.25h4.5v2.25h-4.5zM29.75 43.25h4.5v2.25h-4.5zM41 43.25h4.5v2.25h-4.5zM20.75 45.5h2.25v2.25h-2.25zM29.75 45.5h4.5v2.25h-4.5zM41 45.5h2.25v2.25h-2.25zM23 47.75h18v2.25h-18zM25.25 50h2.25v2.25h-2.25zM29.75 50h9v2.25h-9zM27.5 52.25h2.25v2.25h-2.25zM32 52.25h4.5v2.25h-4.5zM29.75 54.5h4.5v2.25h-4.5z"/><path fill="#f4f6fb" d="M27.5 14h9v2.25h-9zM25.25 16.25h13.5v2.25h-13.5zM23 18.5h6.75v2.25h-6.75zM34.25 18.5h6.75v2.25h-6.75zM20.75 20.75h9v2.25h-9zM34.25 20.75h9v2.25h-9zM23 23h6.75v2.25h-6.75zM34.25 23h6.75v2.25h-6.75zM23 25.25h6.75v2.25h-6.75zM34.25 25.25h6.75v2.25h-6.75zM23 27.5h6.75v2.25h-6.75zM34.25 27.5h6.75v2.25h-6.75zM23 29.75h18v2.25h-18zM23 32h18v2.25h-18zM23 34.25h6.75v2.25h-6.75zM34.25 34.25h6.75v2.25h-6.75zM23 36.5h6.75v2.25h-6.75zM34.25 36.5h6.75v2.25h-6.75zM23 38.75h6.75v2.25h-6.75zM34.25 38.75h6.75v2.25h-6.75zM23 41h6.75v2.25h-6.75zM34.25 41h6.75v2.25h-6.75zM23 43.25h6.75v2.25h-6.75zM34.25 43.25h6.75v2.25h-6.75zM23 45.5h6.75v2.25h-6.75zM34.25 45.5h6.75v2.25h-6.75z"/></svg></template>
 <template id="brand-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="archi-tts"><rect x="1" y="1" width="62" height="62" rx="5" fill="#1d2b64"/><path fill="#e0a73a" d="M29.75 5h4.5v2.25h-4.5zM29.75 16.25h4.5v2.25h-4.5zM29.75 18.5h4.5v2.25h-4.5zM29.75 20.75h4.5v2.25h-4.5zM29.75 23h4.5v2.25h-4.5zM41 23h6.75v2.25h-6.75zM16.25 25.25h6.75v2.25h-6.75zM29.75 25.25h4.5v2.25h-4.5zM41 25.25h6.75v2.25h-6.75zM16.25 27.5h6.75v2.25h-6.75zM29.75 27.5h4.5v2.25h-4.5zM41 27.5h6.75v2.25h-6.75zM5 29.75h2.25v2.25h-2.25zM16.25 29.75h6.75v2.25h-6.75zM29.75 29.75h4.5v2.25h-4.5zM41 29.75h6.75v2.25h-6.75zM56.75 29.75h2.25v2.25h-2.25zM5 32h2.25v2.25h-2.25zM16.25 32h6.75v2.25h-6.75zM29.75 32h4.5v2.25h-4.5zM41 32h6.75v2.25h-6.75zM56.75 32h2.25v2.25h-2.25zM16.25 34.25h6.75v2.25h-6.75zM29.75 34.25h4.5v2.25h-4.5zM41 34.25h6.75v2.25h-6.75zM16.25 36.5h6.75v2.25h-6.75zM29.75 36.5h4.5v2.25h-4.5zM41 36.5h6.75v2.25h-6.75zM29.75 38.75h4.5v2.25h-4.5zM41 38.75h6.75v2.25h-6.75zM29.75 41h4.5v2.25h-4.5zM29.75 43.25h4.5v2.25h-4.5zM29.75 45.5h4.5v2.25h-4.5zM29.75 56.75h4.5v2.25h-4.5z"/><path fill="#8fa3e0" d="M27.5 7.25h2.25v2.25h-2.25zM34.25 7.25h2.25v2.25h-2.25zM25.25 9.5h2.25v2.25h-2.25zM36.5 9.5h2.25v2.25h-2.25zM23 11.75h2.25v2.25h-2.25zM38.75 11.75h2.25v2.25h-2.25zM20.75 14h2.25v2.25h-2.25zM41 14h2.25v2.25h-2.25zM18.5 16.25h2.25v2.25h-2.25zM43.25 16.25h2.25v2.25h-2.25zM16.25 18.5h2.25v2.25h-2.25zM45.5 18.5h2.25v2.25h-2.25zM14 20.75h2.25v2.25h-2.25zM47.75 20.75h2.25v2.25h-2.25zM11.75 23h2.25v2.25h-2.25zM50 23h2.25v2.25h-2.25zM9.5 25.25h2.25v2.25h-2.25zM52.25 25.25h2.25v2.25h-2.25zM7.25 27.5h2.25v2.25h-2.25zM54.5 27.5h2.25v2.25h-2.25zM7.25 34.25h2.25v2.25h-2.25zM54.5 34.25h2.25v2.25h-2.25zM9.5 36.5h2.25v2.25h-2.25zM52.25 36.5h2.25v2.25h-2.25zM11.75 38.75h2.25v2.25h-2.25zM50 38.75h2.25v2.25h-2.25zM14 41h2.25v2.25h-2.25zM47.75 41h2.25v2.25h-2.25zM16.25 43.25h2.25v2.25h-2.25zM45.5 43.25h2.25v2.25h-2.25zM18.5 45.5h2.25v2.25h-2.25zM43.25 45.5h2.25v2.25h-2.25zM20.75 47.75h2.25v2.25h-2.25zM41 47.75h2.25v2.25h-2.25zM23 50h2.25v2.25h-2.25zM38.75 50h2.25v2.25h-2.25zM25.25 52.25h2.25v2.25h-2.25zM36.5 52.25h2.25v2.25h-2.25zM27.5 54.5h2.25v2.25h-2.25zM34.25 54.5h2.25v2.25h-2.25z"/></svg></template>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -284,6 +315,9 @@ pre.prompt { margin: 0; background: var(--bg); border-radius: 10px; padding: var
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
   <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 8v4l3 2"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 1.5a10.5 10.5 0 0 0-3.3 20.47c.52.1.72-.23.72-.5v-1.85c-2.93.64-3.55-1.24-3.55-1.24-.48-1.22-1.17-1.54-1.17-1.54-.96-.66.07-.64.07-.64 1.06.07 1.62 1.09 1.62 1.09.94 1.61 2.47 1.15 3.07.88.1-.68.37-1.15.67-1.41-2.34-.27-4.8-1.17-4.8-5.2 0-1.15.41-2.09 1.08-2.83-.11-.27-.47-1.34.1-2.79 0 0 .89-.28 2.9 1.08a10 10 0 0 1 5.27 0c2-1.36 2.89-1.08 2.89-1.08.58 1.45.22 2.52.11 2.79.67.74 1.08 1.68 1.08 2.83 0 4.04-2.47 4.93-4.81 5.19.38.33.72.97.72 1.96v2.9c0 .28.19.61.73.5A10.5 10.5 0 0 0 12 1.5z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"/></symbol>
   <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
 </svg>
 
@@ -293,6 +327,7 @@ pre.prompt { margin: 0; background: var(--bg); border-radius: 10px; padding: var
   <span class="div" aria-hidden="true"></span>
   <h1>Thử giọng đọc</h1>
   <span class="badge" id="edition" hidden></span>
+  <a class="gh" href="https://github.com/archi-ai-labs/archi-tts" target="_blank" rel="noopener" title="Mã nguồn archi-tts trên GitHub"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a>
 </header>
 
 <main class="col">
@@ -401,6 +436,33 @@ pre.prompt { margin: 0; background: var(--bg); border-radius: 10px; padding: var
   </section>
 </main>
 
+<footer class="site-foot">
+  <div class="sf-in">
+    <div class="sf-brand">
+      <a class="sf-logo" href="https://archi-labs.hoanluu.dev" target="_blank" rel="noopener"><span id="lab-slot"></span><span>Archi AI Labs</span></a>
+      <p>Plugin và công cụ cho Claude Code.</p>
+      <a class="sf-star" href="https://github.com/archi-ai-labs/archi-tts" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>Tặng sao archi-tts trên GitHub</a>
+    </div>
+    <nav class="sf-col" aria-label="archi-tts">
+      <h2>archi-tts</h2>
+      <ul>
+        <li><a href="https://github.com/archi-ai-labs/archi-tts" target="_blank" rel="noopener">Mã nguồn</a></li>
+        <li><a href="https://github.com/archi-ai-labs/archi-tts#bắt-đầu-trong-3-bước" target="_blank" rel="noopener">Hướng dẫn</a></li>
+        <li><a href="https://github.com/archi-ai-labs/archi-tts/issues/new" target="_blank" rel="noopener">Báo lỗi, góp ý</a></li>
+      </ul>
+    </nav>
+    <nav class="sf-col" aria-label="Archi AI Labs">
+      <h2>Archi AI Labs</h2>
+      <ul>
+        <li><a href="https://archi-labs.hoanluu.dev" target="_blank" rel="noopener">Website</a></li>
+        <li><a href="https://github.com/archi-ai-labs" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/archi-ai-labs/agent-marketplace" target="_blank" rel="noopener">Plugin khác</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="sf-base"><span>© 2026 Archi AI Labs</span><span>archi-tts chạy trên máy bạn, chữ không gửi đi đâu.</span></div>
+</footer>
+
 <script>
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -430,6 +492,7 @@ const sample = new Audio();
 (() => {
   const iconSvg = $("#brand-icon").innerHTML.trim();
   $("#brand-slot").outerHTML = iconSvg.replace("<svg ", '<svg aria-hidden="true" ');
+  $("#lab-slot").outerHTML = $("#lab-mark").innerHTML.trim().replace("<svg ", '<svg aria-hidden="true" ');
   const fav = document.createElement("link");
   fav.rel = "icon"; fav.href = "data:image/svg+xml," + encodeURIComponent(iconSvg);
   document.head.append(fav);
@@ -720,13 +783,11 @@ const takes = new Set();
 function stopTakes(except) { for (const t of takes) if (t !== except) t.audio?.pause(); }
 function ripple(btn) {
   if (reduced) return;
-  const r = btn.getBoundingClientRect();
-  for (let i = 0; i < 3; i++) {
-    const el = document.createElement("i");
-    el.className = "ripple"; el.style.left = r.left + r.width / 2 + "px"; el.style.top = r.top + r.height / 2 + "px";
-    el.style.animationDelay = i * 0.22 + "s";
-    document.body.append(el); el.addEventListener("animationend", () => el.remove());
-  }
+  const r = btn.getBoundingClientRect(), el = document.createElement("i");
+  el.className = "ripple";
+  Object.assign(el.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px",
+    borderRadius: getComputedStyle(btn).borderRadius });
+  document.body.append(el); el.addEventListener("animationend", () => el.remove());
 }
 async function peaks(url, bars) {
   actx ||= new (window.AudioContext || window.webkitAudioContext)();

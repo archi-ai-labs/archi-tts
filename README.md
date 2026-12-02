@@ -8,6 +8,9 @@
   <img src="https://img.shields.io/badge/Python-3.11-3a4a8c?logo=python&logoColor=white&labelColor=121a40" alt="Python 3.11">
   <a href="#cài-đặt-claude-code"><img src="https://img.shields.io/badge/Claude%20Code-plugin-3a4a8c?labelColor=121a40" alt="Plugin cho Claude Code"></a>
   <a href="#tools"><img src="https://img.shields.io/badge/MCP-8%20tools-3a4a8c?labelColor=121a40" alt="Server MCP, 8 tool"></a>
+  <br>
+  <a href="https://archi-labs.hoanluu.dev"><img src="https://img.shields.io/badge/Archi%20AI%20Labs-archi--labs.hoanluu.dev-96620f?labelColor=121a40" alt="Website Archi AI Labs"></a>
+  <a href="https://github.com/archi-ai-labs"><img src="https://img.shields.io/badge/GitHub-archi--ai--labs-96620f?logo=github&logoColor=white&labelColor=121a40" alt="Archi AI Labs trên GitHub"></a>
 </p>
 
 <table align="center">
@@ -242,3 +245,25 @@ Video hướng dẫn và ảnh GIF trong README dựng lại từ thư mục `vi
 - `main`: chỉ chứa bản đã phát hành, là thứ người cài plugin nhận được. Không commit thẳng.
 - `develop`: làm việc hằng ngày ở đây. Push lên `develop` không chạy CI.
 - Phát hành: tăng `version` trong `.claude-plugin/plugin.json` (chỗ duy nhất chứa version) và cập nhật `CHANGELOG.md` trên `develop`, mở PR `develop → main` (CI chạy một lần), merge khi xanh, rồi gắn tag `vX.Y.Z` trên `main` (CI kiểm tra tag khớp version).
+
+## Archi AI Labs
+
+<a href="https://archi-labs.hoanluu.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="brand/archi-labs-logo-dark.svg"><img src="brand/archi-labs-logo-light.svg" alt="Archi AI Labs" height="56"></picture></a>
+
+archi-tts là một sản phẩm của **Archi AI Labs**. Lab làm plugin và công cụ cho Claude Code.
+
+- Website: **[archi-labs.hoanluu.dev](https://archi-labs.hoanluu.dev)**
+- GitHub: **[github.com/archi-ai-labs](https://github.com/archi-ai-labs)**
+- Cài mọi plugin của lab từ một chỗ: [agent-marketplace](https://github.com/archi-ai-labs/agent-marketplace)
+
+Các repo khác của lab:
+
+| Repo | Làm gì |
+|---|---|
+| [now](https://github.com/archi-ai-labs/now) | Bảng việc cho từng repo, và một trang đọc mọi bảng, các phiên Claude đang mở, chi phí ba công cụ trả phí |
+| [master-language](https://github.com/archi-ai-labs/master-language) | Giúp agent viết tiếng Việt như người viết chuyên nghiệp (IT, tài chính, marketing) |
+| [docs-kit](https://github.com/archi-ai-labs/docs-kit) | Quy trình tài liệu ba lớp: dựng khung, đối chiếu, kiểm tra, xuất trang HTML |
+| [trim-kit](https://github.com/archi-ai-labs/trim-kit) | Bộ skill gọn để cài và giữ cấu hình Claude Code cho từng dự án |
+| [local-deploy-kit](https://github.com/archi-ai-labs/local-deploy-kit) | Đưa app trên máy ra một URL https công khai qua Cloudflare Tunnel, chỉ cần Docker |
+
+Thấy archi-tts có ích thì bấm ⭐ cho [repo này](https://github.com/archi-ai-labs/archi-tts) để người khác dễ tìm thấy.

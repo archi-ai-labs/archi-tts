@@ -170,7 +170,7 @@ def main() -> None:
     for name, body in files.items():
         (HERE / name).write_text(body, encoding="utf-8")
         print(name, len(body), "bytes")
-    inject_web({"brand-icon": files["archi-tts-icon.svg"]})
+    inject_web({"brand-icon": files["archi-tts-icon.svg"], "lab-mark": files["archi-labs-mark.svg"]})
 
 
 WEB_PAGE = HERE.parent / "src" / "archi_tts" / "web_static" / "index.html"

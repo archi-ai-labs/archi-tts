@@ -51,6 +51,7 @@ motion: "CSS thuần trong web_static/index.html; easing enter cubic-bezier(.2,.
 | 2026-12-02 | README mở đầu bằng banner (ảnh JPEG dựng từ Remotion, `video/src/Banner.tsx`: logo, câu giới thiệu, 15 avatar giọng có sẵn), dải badge nền chàm và bảng 4 con số | Người dùng: "thêm mấy badge + con số tổng quát và highlight nó lên", "cần thì làm một cái banner". Banner là ảnh vì GitHub không nạp font trong SVG; con số để dạng chữ (bảng HTML) cho đọc được và tìm được |
 | 2026-12-02 | Video: thanh bước là ô số màu nghệ, tên bước, một thanh chia 3 đoạn nối bằng mắt trám; số và tên cuộn lên khi sang bước | Người dùng: "thanh process nhìn vẫn chưa đặc sắc lắm, nhìn cho chuyên nghiệp hơn" (bản cũ: 3 cột chấm tròn, chữ và vạch mảnh) |
 | 2026-12-02 | Lời đọc giữ nguyên chữ "Claude", không phiên âm | Người dùng nghe 7 bản ("Clốt", "Cờ-lốt", "Cờ-lót", "Clô", "Cờ-lâu-đơ", "Cờ-lau", "Claude") và chọn bản viết nguyên |
+| 2026-12-02 | Trang thử giọng: footer rộng hết trang. Trái: logo và tên Archi AI Labs, một câu giới thiệu, nút "Tặng sao". Phải: 2 cột ngắn (archi-tts: mã nguồn, hướng dẫn, báo lỗi; Archi AI Labs: website, GitHub, plugin khác), tiêu đề cột chữ mờ, link chữ thường không khung. Dưới cùng: bản quyền. Thanh đầu trang có nút GitHub | Người dùng gửi ảnh mẫu footer nhiều cột: "Footer phải rộng và như thế này", rồi bớt cột: "không cần nhiều menu nhỏ thế kia, thừa giấy vẽ voi". Thay bản thẻ nhỏ trong cột 760 px (người dùng: "Ai bảo bạn thiết kế footer như thế") |
 
 ## Không bao giờ
 - Đỏ làm màu thương hiệu trên giao diện; nghệ không dùng cho trạng thái chờ.
