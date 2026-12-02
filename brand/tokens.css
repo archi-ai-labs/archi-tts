@@ -1,0 +1,12 @@
+/* Archi AI Labs: "Nhuộm chàm" (indigo dye, pixel). Chosen 2026-12-02.
+   Brand colours only. UI states keep their own meaning: red = error/delete, orange = waiting, green = done. */
+:root {
+  --brand-indigo: #1d2b64;      /* chàm: page background (dark), plate */
+  --brand-indigo-deep: #121a40; /* chàm đậm: panels on indigo */
+  --brand-undyed: #f4f6fb;      /* vải mộc: text on indigo, light background */
+  --brand-turmeric: #e0a73a;    /* nghệ: primary action, what is playing */
+  --brand-indigo-pale: #8fa3e0; /* chàm nhạt: pattern, secondary text on indigo */
+  --brand-indigo-ink: #3a4a8c;  /* secondary text on light backgrounds */
+  --brand-font: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --brand-grid: 3px;            /* pixel cell; patterns and marks snap to it */
+}

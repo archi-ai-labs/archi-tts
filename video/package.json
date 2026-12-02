@@ -1,0 +1,25 @@
+{
+  "name": "archi-tts-video",
+  "private": true,
+  "description": "Video hướng dẫn archi-tts, dựng bằng Remotion",
+  "scripts": {
+    "studio": "remotion studio",
+    "narration": "python3 scripts/narration.py",
+    "music": "uv run scripts/music.py",
+    "render": "remotion render Guide out/archi-tts-guide.mp4",
+    "poster": "remotion still Guide out/archi-tts-guide.png --frame=260",
+    "banner": "remotion still Banner ../docs/media/banner.jpg --scale=2 --image-format=jpeg --jpeg-quality=92",
+    "media": "node scripts/media.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/google-fonts": "^4.0.548",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.8",
+    "typescript": "5.8.3"
+  }
+}

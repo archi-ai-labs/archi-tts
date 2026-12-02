@@ -4,6 +4,18 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.0] - 2026-12-02
+
+### Added
+
+- Voice page redesigned with the Archi AI Labs "Nhuộm chàm" brand: one column, a voice picker
+  with diacritic-insensitive search, filters and samples, a half-body pixel avatar per voice, a
+  visible text field, and a footer linking the lab website and GitHub.
+- `/api/voices` (web page) reports the `edition`.
+- A 68-second guide video built with Remotion (`video/`), narrated by archi-tts itself, cut into
+  per-step GIFs for the README.
+- README banner, badges, headline numbers and a three-step quick start.
+
 ## [1.1.0] - 2026-11-20
 
 ### Added
