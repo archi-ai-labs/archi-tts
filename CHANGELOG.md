@@ -4,6 +4,18 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.1] - 2026-12-02
+
+### Added
+
+- README: how to call archi-tts from your own app, over MCP (HTTP on port 8766) or the voice
+  page's JSON API (port 8770), with each tool's parameters and the job shape they return.
+- `examples/mcp_client.py` (MCP SDK) and `examples/web_api.py` (standard library only).
+
+### Fixed
+
+- The guide video now plays inline on GitHub; it used to link to an MP4 that GitHub will not show.
+
 ## [1.2.0] - 2026-12-02
 
 ### Added
