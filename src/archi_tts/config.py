@@ -26,6 +26,10 @@ SUBTITLE_MAX_CHARS = 84      # per SRT cue
 OMNIVOICE_MODEL = os.environ.get("ARCHI_TTS_OMNIVOICE_MODEL", "danhcao/v-omnivoice")
 OMNIVOICE_STEPS = int(os.environ.get("ARCHI_TTS_OMNIVOICE_STEPS", "32"))
 
+# A model not used for this many seconds is dropped from RAM and reloaded on the next
+# request (VieNeu ~1.4 GB, OmniVoice ~3.5 GB). 0 keeps models loaded until exit.
+IDLE_UNLOAD_S = float(os.environ.get("ARCHI_TTS_IDLE_UNLOAD", "600"))
+
 
 def has_omnivoice() -> bool:
     """True in the "full" install (voice cloning); the default "lite" one has VieNeu only."""

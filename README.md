@@ -98,7 +98,7 @@ Mặc định cài **lite**: 15 giọng VieNeu có sẵn, không có giọng clo
 | Model | 0.6 GB | 3.9 GB |
 | Môi trường Python | 0.64 GB (không có torch) | 1.3 GB |
 | Tổng ổ đĩa | ~1.3 GB | ~5.3 GB |
-| RAM | ~1.4 GB | ~5 GB lúc nghỉ, ~7.6 GB đỉnh |
+| RAM | ~1.4 GB khi đang dùng | ~5 GB khi đang dùng, ~7.6 GB đỉnh |
 
 Lúc cài, cache tải của `uv` chiếm thêm (2.2 GB với bản full); xoá bằng `uv cache clean` nếu cần chỗ.
 
@@ -136,7 +136,7 @@ git clone https://github.com/archi-ai-labs/archi-tts && cd archi-tts
 
 Claude Desktop không dùng được plugin của Claude Code, nên đăng ký bằng `install.sh` (hoặc skill `/archi-tts:setup`). Cả plugin, `install.sh` và Claude Desktop đều chạy server qua `bin/archi-tts-mcp`, dùng chung `~/.archi-tts`.
 
-Mỗi client stdio tự khởi động một server riêng, mỗi server giữ ~5 GB RAM sau khi nạp model. Nếu dùng cùng lúc nhiều client (Claude Code + Claude Desktop), nên chạy **một** server HTTP (`./install.sh --http`, chạy nền bằng LaunchAgent) rồi trỏ client vào `http://127.0.0.1:8766/mcp`. Server tự chạy offline khi model đã có trong cache; đặt `HF_HUB_OFFLINE=0` nếu cần tải thêm. Đường dẫn `ffmpeg`/`rubberband` được tự tìm ở `/opt/homebrew/bin`, nên client khởi động từ giao diện (không có PATH của Homebrew) vẫn chạy được.
+Model chỉ nạp khi có yêu cầu đọc đầu tiên, và tự được giải phóng khỏi RAM sau 10 phút không dùng; lần đọc sau nạp lại mất vài giây (VieNeu ~2 giây, OmniVoice ~10 giây). Đổi thời gian bằng `--idle-unload <giây>` hoặc `ARCHI_TTS_IDLE_UNLOAD`, `0` để giữ model tới khi tắt server. Mỗi client stdio tự khởi động một server riêng, mỗi server giữ tới ~5 GB RAM khi đang dùng. Nếu dùng cùng lúc nhiều client (Claude Code + Claude Desktop), nên chạy **một** server HTTP (`./install.sh --http`, chạy nền bằng LaunchAgent) rồi trỏ client vào `http://127.0.0.1:8766/mcp`. Server tự chạy offline khi model đã có trong cache; đặt `HF_HUB_OFFLINE=0` nếu cần tải thêm. Đường dẫn `ffmpeg`/`rubberband` được tự tìm ở `/opt/homebrew/bin`, nên client khởi động từ giao diện (không có PATH của Homebrew) vẫn chạy được.
 
 ## Web thử giọng
 
@@ -281,7 +281,7 @@ Với từ điển hiện tại, cả 4 giọng thử (`ngoc_huyen`, `pham_tuyen
 ## Tài nguyên (M1 Pro 16 GB)
 
 - Model: VieNeu + MOSS codec 0.6 GB, OmniVoice 3.3 GB (chỉ bản full); Whisper 1.6 GB tải thêm khi `add_voice` không kèm transcript.
-- RAM: bản lite ~1.4 GB. Bản full khi dùng cả hai engine: đỉnh ~7.6 GB (OmniVoice chạy trên GPU qua MPS), ~5 GB lúc nghỉ sau khi đã nạp model.
+- RAM: bản lite ~1.4 GB. Bản full khi dùng cả hai engine: đỉnh ~7.6 GB (OmniVoice chạy trên GPU qua MPS), ~5 GB khi model đã nạp. Sau 10 phút không dùng, model được giải phóng và server chỉ còn vài trăm MB.
 - Job 6 phút audio, 5 giọng: sinh trong 7 phút, tốc độ không chậm dần (RTF đầu/cuối: VieNeu 0.28/0.28, OmniVoice 2.68/2.69).
 - Chạy được hoàn toàn offline sau lần tải model đầu tiên (`HF_HUB_OFFLINE=1`).
 

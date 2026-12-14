@@ -38,7 +38,7 @@ from mcp.server.mcpserver import MCPServer
 from . import config
 from .pipeline import build_plan
 from .script import Segment, ScriptError, normalize_emotion, parse_script, split_pauses
-from .runtime import engines, jobs, registry, renderer
+from .runtime import engines, jobs, registry, renderer, start_idle_unloader
 from .text import load_lexicon, normalize, save_lexicon_entry
 
 logging.basicConfig(stream=sys.stderr, level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -248,6 +248,9 @@ def main() -> None:
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8766)
     ap.add_argument("--preload", action="store_true", help="load both models at start-up")
+    ap.add_argument("--idle-unload", type=float, default=config.IDLE_UNLOAD_S, metavar="SECONDS",
+                    help="drop a model from RAM after this long unused, reload on next use (0 = never; "
+                         "default %(default)g, env ARCHI_TTS_IDLE_UNLOAD)")
     ap.add_argument("--web-port", type=int, default=int(os.environ.get("ARCHI_TTS_WEB_PORT", "8770")),
                     help="voice-testing web UI port, served from this process (0 = off)")
     args = ap.parse_args()
@@ -257,6 +260,7 @@ def main() -> None:
     if args.preload:
         for e in engines.values():
             e.ensure_loaded()
+    start_idle_unloader(args.idle_unload)
     if args.http:
         mcp.run("streamable-http", host=args.host, port=args.port)
     else:

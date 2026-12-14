@@ -37,6 +37,10 @@ class OmniVoiceEngine(Engine):
         dtype = torch.float16 if device == "mps" else torch.float32
         self._model = OmniVoice.from_pretrained(config.OMNIVOICE_MODEL, device_map=device, dtype=dtype)
 
+    def _unload(self) -> None:
+        self._model = None
+        self._prompts.clear()   # clone prompts hold tensors on the model's device
+
     def cache_key_parts(self, voice: Voice, emotion: str | None) -> list[str]:
         ref, _ = voice.ref_for(emotion)
         stat = ref.wav.stat()
@@ -54,10 +58,10 @@ class OmniVoiceEngine(Engine):
         a transcript. The ASR model is dropped afterwards to free memory."""
         from .base import quiet_stdout
 
-        self.ensure_loaded()
         with self._lock, quiet_stdout():
             import torch
 
+            self.ensure_loaded()
             self._model.load_asr_model()
             try:
                 return self._model.transcribe(path).strip()

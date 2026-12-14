@@ -24,6 +24,9 @@ class VieNeuEngine(Engine):
 
         self._tts = Vieneu()
 
+    def _unload(self) -> None:
+        self._tts = None
+
     def _prepare(self, text: str) -> str:
         for k, v in TAG_MAP.items():
             text = text.replace(k, v)
