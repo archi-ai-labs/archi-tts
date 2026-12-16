@@ -252,6 +252,89 @@ async def files(request: Request) -> Response:
     return FileResponse(p, media_type=media)
 
 
+# --- OpenAI-compatible speech (/v1) -------------------------------------------------------------
+# Lets apps that speak the OpenAI TTS API (OpenMausBot's "Chatterbox" voice, Open WebUI, ...) use
+# archi-tts as their voice: POST /v1/audio/speech {input, voice, speed?} -> WAV bytes.
+# Requests go through the same single-worker job queue as the MCP tools, so they never run two
+# syntheses at once; the result is returned in memory and nothing is written to the output folder.
+
+SPEECH_MAX_CHARS = 4096          # OpenAI's own limit for /v1/audio/speech
+SPEECH_WAIT_S = 55.0             # under the 60 s most clients give up at
+SPEECH_MODEL_ID = "archi-tts"
+
+
+def _oai_err(msg: str, status: int = 400, kind: str = "invalid_request_error", headers: dict | None = None) -> JSONResponse:
+    return JSONResponse({"error": {"message": msg, "type": kind}}, status_code=status, headers=headers)
+
+
+def speech_voices() -> list[dict]:
+    """Voices usable right now: clone voices only on the full edition."""
+    full = config.edition() == "full"
+    out = []
+    for v in registry.voices.values():
+        if v.engine == "omnivoice" and not full:
+            continue
+        label = v.name + (f" ({v.gender}, {v.accent})" if v.gender and v.accent else "")
+        out.append({"id": v.id, "name": label})
+    return out
+
+
+async def oai_models(_: Request) -> Response:
+    return JSONResponse({"object": "list", "data": [{"id": SPEECH_MODEL_ID, "object": "model", "owned_by": "archi-tts"}]})
+
+
+async def oai_voices(_: Request) -> Response:
+    registry.reload()
+    return JSONResponse({"voices": speech_voices(), "default": registry.default})
+
+
+def speech_segment(body: dict) -> Segment:
+    """Validate an OpenAI-style speech request and turn it into one Segment. Raises ScriptError."""
+    text = str(body.get("input") or "").strip()
+    if not text:
+        raise ScriptError("'input' is empty.")
+    if len(text) > SPEECH_MAX_CHARS:
+        raise ScriptError(f"'input' is longer than {SPEECH_MAX_CHARS} characters.")
+    name = str(body.get("voice") or "").strip()
+    v = registry.get(None if name.lower() in ("", "default") else name)
+    if v.engine == "omnivoice" and config.edition() != "full":
+        raise ScriptError(f"Voice '{v.id}' needs the full edition of archi-tts.")
+    emotion = normalize_emotion(body.get("emotion")) if v.engine == "omnivoice" else None
+    return Segment(voice=v.id, text_parts=split_pauses(text), emotion=emotion,
+                   speed=_clamp(body.get("speed"), 0.5, 2.0, 1.0), line=1)
+
+
+async def oai_speech(request: Request) -> Response:
+    import anyio
+
+    try:
+        body = await request.json()
+        if not isinstance(body, dict):
+            raise ValueError
+    except ValueError:
+        return _oai_err("Body must be a JSON object.")
+    try:
+        registry.reload()
+        seg = speech_segment(body)
+    except ScriptError as e:
+        return _oai_err(str(e))
+
+    out: dict[str, bytes] = {}
+
+    def run(progress):
+        out["wav"] = renderer.render_wav_bytes([seg], progress)
+        return None
+
+    job = jobs.submit(f"speech_{seg.voice}_{int(time.time() * 1000) % 10**9}", run)
+    finished = await anyio.to_thread.run_sync(job.event.wait, SPEECH_WAIT_S)
+    if not finished:
+        return _oai_err("archi-tts is busy with another job; try again shortly.", 503, "server_busy",
+                        headers={"Retry-After": "2"})
+    if job.status != "done" or "wav" not in out:
+        return _oai_err(f"Synthesis failed: {job.error or 'unknown error'}", 500, "server_error")
+    return Response(out["wav"], media_type="audio/wav")
+
+
 app = Starlette(routes=[
     Route("/", index),
     Route("/api/voices", api_voices),
@@ -261,6 +344,9 @@ app = Starlette(routes=[
     Route("/api/jobs/{job_id}", api_job),
     Route("/api/prompt", api_prompt, methods=["POST"]),
     Route("/files/{root}/{path:path}", files),
+    Route("/v1/models", oai_models),
+    Route("/v1/audio/voices", oai_voices),
+    Route("/v1/audio/speech", oai_speech, methods=["POST"]),
 ])
 
 

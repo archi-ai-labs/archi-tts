@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import tempfile
 import time
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -162,17 +163,12 @@ class Renderer:
         audio = dsp.level_match(audio, config.SAMPLE_RATE)
         return dsp.gain(audio, item.volume), cached
 
-    def render(self, segments: list[Segment], name: str | None = None, progress: ProgressFn | None = None,
-               formats: tuple[str, ...] = ("wav", "mp3", "srt")) -> RenderResult:
-        t0 = time.time()
+    def _mix(self, segments: list[Segment], progress: ProgressFn | None = None):
+        """Synthesize every chunk and lay them end to end. Returns (audio, cues, manifest, items, cached, warnings)."""
         plan, warnings = build_plan(segments, self.registry)
         items = [p for p in plan if isinstance(p, Item)]
         if not items:
             raise ValueError("Không có câu nào để đọc.")
-        name = slug(name or "") or datetime.now().strftime("tts_%Y%m%d_%H%M%S")
-        out_dir = config.OUTPUT_DIR / name
-        out_dir.mkdir(parents=True, exist_ok=True)
-
         sr = config.SAMPLE_RATE
         pieces: list[np.ndarray] = []
         cues: list[tuple[float, float, str]] = []
@@ -198,8 +194,26 @@ class Renderer:
             done += 1
             if progress:
                 progress(done, len(items))
+        return np.concatenate(pieces), cues, manifest, items, cached_n, warnings
 
-        audio = np.concatenate(pieces)
+    def render_wav_bytes(self, segments: list[Segment], progress: ProgressFn | None = None) -> bytes:
+        """Same audio as render(), loudness-normalized, as an in-memory 16-bit WAV; nothing is
+        written to the output folder. Used by the OpenAI-compatible /v1/audio/speech endpoint."""
+        audio, *_ = self._mix(segments, progress)
+        with tempfile.TemporaryDirectory() as d:
+            wav = Path(d) / "speech.wav"
+            dsp.export(audio, config.SAMPLE_RATE, wav, None)
+            return wav.read_bytes()
+
+    def render(self, segments: list[Segment], name: str | None = None, progress: ProgressFn | None = None,
+               formats: tuple[str, ...] = ("wav", "mp3", "srt")) -> RenderResult:
+        t0 = time.time()
+        audio, cues, manifest, items, cached_n, warnings = self._mix(segments, progress)
+        name = slug(name or "") or datetime.now().strftime("tts_%Y%m%d_%H%M%S")
+        out_dir = config.OUTPUT_DIR / name
+        out_dir.mkdir(parents=True, exist_ok=True)
+        sr = config.SAMPLE_RATE
+
         wav, mp3, srt = out_dir / f"{name}.wav", out_dir / f"{name}.mp3", out_dir / f"{name}.srt"
         duration = dsp.export(audio, sr, wav, mp3 if "mp3" in formats else None)
         srt.write_text(make_srt(cues), encoding="utf-8")
