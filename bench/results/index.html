@@ -26,17 +26,15 @@ details{margin:4px 0 12px}summary{cursor:pointer;color:var(--muted)}
 <p class=lead>Cùng văn bản, cùng bộ chuẩn hóa (soe-vinorm + từ điển phát âm), cùng clip tham chiếu. Máy: MacBook M1 Pro 16GB. Nghe theo từng bài, chấm 1–5, rồi bấm "Copy điểm" và dán lại cho Claude.</p>
 
 <div class=tablewrap><table><thead><tr><th>Engine</th><th>Model</th><th>RAM đỉnh</th><th>Chạy trên</th><th>RTF</th><th>Ước tính video 15 phút</th><th>Thời gian load</th><th>Chất lượng file</th><th>Lỗi đọc (WER)</th></tr></thead>
-<tbody><tr><th scope=row>VieNeu v3 Turbo · giọng có sẵn</th><td>0.61 GB</td><td>2.88 GB</td><td>CPU</td><td>0.269</td><td>4.0 phút</td><td>6.4 s</td><td>48 kHz</td><td>3.3%</td></tr><tr><th scope=row>VieNeu v3 Turbo · clone</th><td>0.64 GB</td><td>3.89 GB</td><td>CPU</td><td>0.635</td><td>9.5 phút</td><td>5.7 s</td><td>48 kHz</td><td>3.3%</td></tr><tr><th scope=row>OmniVoice VN (g-omnivoice)</th><td>3.27 GB</td><td>6.28 GB</td><td>MPS</td><td>2.124</td><td>31.9 phút</td><td>8.7 s</td><td>24 kHz</td><td>2.5%</td></tr><tr><th scope=row>F5-TTS ViVoice</th><td>5.45 GB</td><td>8.51 GB</td><td>MPS</td><td>3.385</td><td>50.8 phút</td><td>19.8 s</td><td>24 kHz</td><td>1.9%</td></tr></tbody></table></div>
+<tbody><tr><th scope=row>VieNeu v3 Turbo · giọng có sẵn</th><td>0.61 GB</td><td>2.88 GB</td><td>CPU</td><td>0.269</td><td>4.0 phút</td><td>6.4 s</td><td>48 kHz</td><td>3.3%</td></tr><tr><th scope=row>VieNeu v3 Turbo · clone</th><td>0.64 GB</td><td>3.89 GB</td><td>CPU</td><td>0.635</td><td>9.5 phút</td><td>5.7 s</td><td>48 kHz</td><td>3.3%</td></tr><tr><th scope=row>OmniVoice VN (g-omnivoice)</th><td>3.27 GB</td><td>6.28 GB</td><td>MPS</td><td>2.124</td><td>31.9 phút</td><td>8.7 s</td><td>24 kHz</td><td>2.5%</td></tr></tbody></table></div>
 <p class=small>RAM đỉnh = peak memory footprint (tính cả bộ nhớ GPU/MPS). RTF = thời gian sinh / độ dài audio; nhỏ hơn 1 là nhanh hơn thời gian thực. Lỗi đọc = tỉ lệ âm tiết Whisper large-v3-turbo nghe sai/thiếu/thừa, đã bỏ bài số/viết tắt (Whisper ghi số dạng ký hiệu) và gộp tr/ch, r/d/gi, s/x (Whisper viết sai chính tả giọng Bắc). Chỉ để so sánh tương đối.</p>
-<ul class=notes><li><b>VieNeu v3 Turbo · giọng có sẵn</b>: Ngọc Huyền (nữ) / Phạm Tuyên (nam). Không clone, không đổi cảm xúc.</li><li><b>VieNeu v3 Turbo · clone</b>: Clone từ clip tham chiếu bên dưới.</li><li><b>OmniVoice VN (g-omnivoice)</b>: Clone từ clip tham chiếu. MPS, 32 bước.</li><li><b>F5-TTS ViVoice</b>: Clone từ clip tham chiếu. MPS, 32 bước. License phi thương mại.</li></ul>
+<ul class=notes><li><b>VieNeu v3 Turbo · giọng có sẵn</b>: Ngọc Huyền (nữ) / Phạm Tuyên (nam). Không clone, không đổi cảm xúc.</li><li><b>VieNeu v3 Turbo · clone</b>: Clone từ clip tham chiếu bên dưới.</li><li><b>OmniVoice VN (g-omnivoice)</b>: Clone từ clip tham chiếu. MPS, 32 bước.</li></ul>
 <h2>Nhận xét từ số đo (chưa thay được tai nghe)</h2>
 <ul class=notes>
-<li><b>Tốc độ:</b> VieNeu nhanh hơn hẳn: giọng có sẵn ~4 phút, clone ~10 phút cho video 15 phút. OmniVoice ~32 phút, F5 ~51 phút.</li>
-<li><b>Lỗi thanh điệu</b> (Whisper nghe ra): VieNeu giọng có sẵn sai nhiều nhất, ví dụ "dã quỳ→giã quỷ", "kè→kẻ", "nàn→nản", "ồn ào→ổn ảo", "phường→phương". VieNeu clone và F5 cũng có "dã quỳ→giã quỷ". OmniVoice không có lỗi thanh điệu nào ở các bài này.</li>
-<li><b>F5</b> bỏ mất chữ "chiếc" trong bài thuyết minh.</li>
+<li><b>Tốc độ:</b> VieNeu nhanh hơn hẳn: giọng có sẵn ~4 phút, clone ~10 phút cho video 15 phút. OmniVoice ~32 phút.</li>
+<li><b>Lỗi thanh điệu</b> (Whisper nghe ra): VieNeu giọng có sẵn sai nhiều nhất, ví dụ "dã quỳ→giã quỷ", "kè→kẻ", "nàn→nản", "ồn ào→ổn ảo", "phường→phương". VieNeu clone cũng có "dã quỳ→giã quỷ". OmniVoice không có lỗi thanh điệu nào ở các bài này.</li>
 <li><b>Hội thoại</b> câu "Đi Ba Vì đi em" bị Whisper nghe dính chữ ở cả VieNeu clone và OmniVoice. Cần nghe kỹ xem engine đọc quá nhanh hay do Whisper.</li>
-<li><b>"Pro"</b> đọc "pờ rô" bị nghe thành "Peugeot" ở 3/4 engine, nên đổi từ điển thành "prô".</li>
-<li><b>Dung lượng F5</b> 5.45 GB vì file gốc chứa cả trạng thái huấn luyện; trọng số thật khoảng 1.3 GB nếu tách ra.</li>
+<li><b>"Pro"</b> đọc "pờ rô" bị nghe thành "Peugeot" ở cả hai cấu hình VieNeu (có sẵn và clone), nên đổi từ điển thành "prô".</li>
 <li><b>Cảm xúc:</b> chỉ VieNeu giọng có sẵn không đổi được cảm xúc (luôn đọc theo phong cách của giọng). Mức độ thể hiện cảm xúc của các engine clone cần bạn nghe ở bài "Cảm xúc".</li>
 <li><b>Lưu ý:</b> MCP server dùng bộ chuẩn hóa sea-g2p thay vì soe-vinorm của benchmark này (xung đột thư viện với VieNeu/OmniVoice). Hai bộ cho kết quả tương đương trên các câu thử.</li>
 </ul>
@@ -58,11 +56,6 @@ details{margin:4px 0 12px}summary{cursor:pointer;color:var(--muted)}
   <audio controls preload=none src="omnivoice/t1_thuyet_minh.mp3"></audio>
   <div class=score role=radiogroup aria-label="Điểm"><button type=button data-v=1>1</button><button type=button data-v=2>2</button><button type=button data-v=3>3</button><button type=button data-v=4>4</button><button type=button data-v=5>5</button></div>
   <input class=note placeholder="Ghi chú (lỗi thanh điệu, nuốt chữ...)">
-</div><div class=card data-engine="f5" data-test="t1_thuyet_minh">
-  <div class=card-head><b>F5-TTS ViVoice</b><span class=dur>27.81 s</span></div>
-  <audio controls preload=none src="f5/t1_thuyet_minh.mp3"></audio>
-  <div class=score role=radiogroup aria-label="Điểm"><button type=button data-v=1>1</button><button type=button data-v=2>2</button><button type=button data-v=3>3</button><button type=button data-v=4>4</button><button type=button data-v=5>5</button></div>
-  <input class=note placeholder="Ghi chú (lỗi thanh điệu, nuốt chữ...)">
 </div></div></section><section id="t2_hoi_thoai"><h2>Hội thoại nam/nữ</h2>
 <details><summary>Văn bản</summary><ul class=segs><li><span class=tag>nu</span> Anh ơi, cuối tuần này mình đi đâu chơi không?</li><li><span class=tag>nam</span> Đi Ba Vì đi em, nghe nói trên đó đang mùa hoa dã quỳ đẹp lắm.</li><li><span class=tag>nu</span> Thật á? Nhưng mà dự báo thời tiết bảo có mưa đấy.</li><li><span class=tag>nam</span> Thế thì mình mang thêm áo mưa, có sao đâu. Đi sớm về sớm là được.</li></ul></details>
 <div class=grid><div class=card data-engine="vieneu_preset" data-test="t2_hoi_thoai">
@@ -78,11 +71,6 @@ details{margin:4px 0 12px}summary{cursor:pointer;color:var(--muted)}
 </div><div class=card data-engine="omnivoice" data-test="t2_hoi_thoai">
   <div class=card-head><b>OmniVoice VN (g-omnivoice)</b><span class=dur>15.43 s</span></div>
   <audio controls preload=none src="omnivoice/t2_hoi_thoai.mp3"></audio>
-  <div class=score role=radiogroup aria-label="Điểm"><button type=button data-v=1>1</button><button type=button data-v=2>2</button><button type=button data-v=3>3</button><button type=button data-v=4>4</button><button type=button data-v=5>5</button></div>
-  <input class=note placeholder="Ghi chú (lỗi thanh điệu, nuốt chữ...)">
-</div><div class=card data-engine="f5" data-test="t2_hoi_thoai">
-  <div class=card-head><b>F5-TTS ViVoice</b><span class=dur>14.75 s</span></div>
-  <audio controls preload=none src="f5/t2_hoi_thoai.mp3"></audio>
   <div class=score role=radiogroup aria-label="Điểm"><button type=button data-v=1>1</button><button type=button data-v=2>2</button><button type=button data-v=3>3</button><button type=button data-v=4>4</button><button type=button data-v=5>5</button></div>
   <input class=note placeholder="Ghi chú (lỗi thanh điệu, nuốt chữ...)">
 </div></div></section><section id="t3_so_viet_tat"><h2>Số, ngày, viết tắt, tiếng Anh</h2>
@@ -102,11 +90,6 @@ details{margin:4px 0 12px}summary{cursor:pointer;color:var(--muted)}
   <audio controls preload=none src="omnivoice/t3_so_viet_tat.mp3"></audio>
   <div class=score role=radiogroup aria-label="Điểm"><button type=button data-v=1>1</button><button type=button data-v=2>2</button><button type=button data-v=3>3</button><button type=button data-v=4>4</button><button type=button data-v=5>5</button></div>
   <input class=note placeholder="Ghi chú (lỗi thanh điệu, nuốt chữ...)">
-</div><div class=card data-engine="f5" data-test="t3_so_viet_tat">
-  <div class=card-head><b>F5-TTS ViVoice</b><span class=dur>24.7 s</span></div>
-  <audio controls preload=none src="f5/t3_so_viet_tat.mp3"></audio>
-  <div class=score role=radiogroup aria-label="Điểm"><button type=button data-v=1>1</button><button type=button data-v=2>2</button><button type=button data-v=3>3</button><button type=button data-v=4>4</button><button type=button data-v=5>5</button></div>
-  <input class=note placeholder="Ghi chú (lỗi thanh điệu, nuốt chữ...)">
 </div></div></section><section id="t4_doan_dai"><h2>Đoạn dài ~2 phút (kiểm tra ổn định)</h2>
 <details><summary>Văn bản</summary><ul class=segs><li><span class=tag>nam</span> Hà Nội vào thu là lúc thành phố đẹp nhất trong năm. Buổi sáng, sương mỏng phủ trên mặt hồ Gươm, những hàng cây bên đường bắt đầu chuyển sang màu vàng nhạt. Người ta thấy những gánh hàng rong chở đầy hoa cúc họa mi đi qua các con phố cổ, để lại một mùi hương rất nhẹ. Ở góc phố Hàng Bông, ông cụ bán cốm vẫn ngồi đó như mấy chục năm nay, gói từng nắm cốm xanh trong lá sen. Khách quen đi qua, dừng lại hỏi han vài câu, rồi lại vội vã hòa vào dòng người. Buổi trưa, nắng trở nên vàng hơn, trong hơn, không còn gay gắt như những ngày hè. Học sinh tan trường ríu rít trên vỉa hè, tiếng còi xe xen lẫn tiếng rao quen thuộc. Chiều xuống, gió hồ Tây thổi lồng lộng, những đôi bạn trẻ ngồi bên bờ kè ngắm hoàng hôn đỏ rực cuối trời. Khi đèn đường bật sáng, phố phường lại mang một vẻ khác, vừa náo nhiệt vừa trầm mặc. Những quán cà phê nhỏ chật kín người, câu chuyện kéo dài đến tận khuya. Có lẽ vì thế mà dù đi đâu, người Hà Nội vẫn luôn nhớ về mùa thu của mình, nhớ cái se lạnh đầu mùa, nhớ mùi hoa sữa nồng nàn, và nhớ cả những buổi chiều lang thang không có mục đích. Mùa thu Hà Nội không ồn ào, không rực rỡ, nhưng đủ để khiến người ta thương nhớ mãi.</li></ul></details>
 <div class=grid><div class=card data-engine="vieneu_preset" data-test="t4_doan_dai">
@@ -122,11 +105,6 @@ details{margin:4px 0 12px}summary{cursor:pointer;color:var(--muted)}
 </div><div class=card data-engine="omnivoice" data-test="t4_doan_dai">
   <div class=card-head><b>OmniVoice VN (g-omnivoice)</b><span class=dur>73.26 s</span></div>
   <audio controls preload=none src="omnivoice/t4_doan_dai.mp3"></audio>
-  <div class=score role=radiogroup aria-label="Điểm"><button type=button data-v=1>1</button><button type=button data-v=2>2</button><button type=button data-v=3>3</button><button type=button data-v=4>4</button><button type=button data-v=5>5</button></div>
-  <input class=note placeholder="Ghi chú (lỗi thanh điệu, nuốt chữ...)">
-</div><div class=card data-engine="f5" data-test="t4_doan_dai">
-  <div class=card-head><b>F5-TTS ViVoice</b><span class=dur>68.91 s</span></div>
-  <audio controls preload=none src="f5/t4_doan_dai.mp3"></audio>
   <div class=score role=radiogroup aria-label="Điểm"><button type=button data-v=1>1</button><button type=button data-v=2>2</button><button type=button data-v=3>3</button><button type=button data-v=4>4</button><button type=button data-v=5>5</button></div>
   <input class=note placeholder="Ghi chú (lỗi thanh điệu, nuốt chữ...)">
 </div></div></section><section id="t5_cam_xuc"><h2>Cảm xúc qua clip tham chiếu</h2>
@@ -146,11 +124,6 @@ details{margin:4px 0 12px}summary{cursor:pointer;color:var(--muted)}
   <audio controls preload=none src="omnivoice/t5_cam_xuc.mp3"></audio>
   <div class=score role=radiogroup aria-label="Điểm"><button type=button data-v=1>1</button><button type=button data-v=2>2</button><button type=button data-v=3>3</button><button type=button data-v=4>4</button><button type=button data-v=5>5</button></div>
   <input class=note placeholder="Ghi chú (lỗi thanh điệu, nuốt chữ...)">
-</div><div class=card data-engine="f5" data-test="t5_cam_xuc">
-  <div class=card-head><b>F5-TTS ViVoice</b><span class=dur>16.92 s</span></div>
-  <audio controls preload=none src="f5/t5_cam_xuc.mp3"></audio>
-  <div class=score role=radiogroup aria-label="Điểm"><button type=button data-v=1>1</button><button type=button data-v=2>2</button><button type=button data-v=3>3</button><button type=button data-v=4>4</button><button type=button data-v=5>5</button></div>
-  <input class=note placeholder="Ghi chú (lỗi thanh điệu, nuốt chữ...)">
 </div></div></section><section id="t6_ngat_nhan"><h2>Ngắt nghỉ &amp; nhấn từ</h2>
 <details><summary>Văn bản</summary><ul class=segs><li><span class=tag>nu</span> Đây là điều quan trọng nhất. [ngắt 1.0s] Bạn *phải* sao lưu dữ liệu trước khi cập nhật. [ngắt 0.6s] Nếu không, *toàn bộ* ảnh và tài liệu có thể bị mất.</li></ul></details>
 <div class=grid><div class=card data-engine="vieneu_preset" data-test="t6_ngat_nhan">
@@ -168,23 +141,18 @@ details{margin:4px 0 12px}summary{cursor:pointer;color:var(--muted)}
   <audio controls preload=none src="omnivoice/t6_ngat_nhan.mp3"></audio>
   <div class=score role=radiogroup aria-label="Điểm"><button type=button data-v=1>1</button><button type=button data-v=2>2</button><button type=button data-v=3>3</button><button type=button data-v=4>4</button><button type=button data-v=5>5</button></div>
   <input class=note placeholder="Ghi chú (lỗi thanh điệu, nuốt chữ...)">
-</div><div class=card data-engine="f5" data-test="t6_ngat_nhan">
-  <div class=card-head><b>F5-TTS ViVoice</b><span class=dur>8.97 s</span></div>
-  <audio controls preload=none src="f5/t6_ngat_nhan.mp3"></audio>
-  <div class=score role=radiogroup aria-label="Điểm"><button type=button data-v=1>1</button><button type=button data-v=2>2</button><button type=button data-v=3>3</button><button type=button data-v=4>4</button><button type=button data-v=5>5</button></div>
-  <input class=note placeholder="Ghi chú (lỗi thanh điệu, nuốt chữ...)">
 </div></div></section>
 <section><h2>Clip tham chiếu (dùng cho các engine clone)</h2>
 <p class=small>Lấy từ dataset mở slexisvn/emotion-tts-vietnamese-sample; đây là giọng tổng hợp của Gemini TTS, chọn tự động theo nội dung câu. Nếu giọng hay cảm xúc chưa đúng ý, có thể thay clip khác.</p>
 <div class=grid><div class=card><div class=card-head><b>Nữ · trung tính</b><span class=dur>7.1 s</span></div>
-<p class=small>Clip không kèm trong repo (giọng của bên thứ ba): chạy bench/common/pick_refs.py để tải.</p><p class=small>Để sử dụng lò vi sóng an toàn, bạn không nên dùng các vật dụng bằng kim loại và cần đặt thức ăn vào hộp chuyên dụng chịu nhiệt.</p></div><div class=card><div class=card-head><b>Nữ · vui</b><span class=dur>10.0 s</span></div>
-<p class=small>Clip không kèm trong repo (giọng của bên thứ ba): chạy bench/common/pick_refs.py để tải.</p><p class=small>Trời ơi chị hai sinh em bé rồi, thằng cu trộm vía kháu khỉnh đáng yêu quá chừng, cả nhà mình vỡ òa trong hạnh phúc, tôi chính thức được lên chức dì rồi mọi người ơi!</p></div><div class=card><div class=card-head><b>Nữ · buồn</b><span class=dur>8.7 s</span></div>
-<p class=small>Clip không kèm trong repo (giọng của bên thứ ba): chạy bench/common/pick_refs.py để tải.</p><p class=small>Tôi thấy mình già đi nhanh vì lo lắng, vì thất bại, vì gồng gánh, nhưng điều đau nhất là chẳng ai nhận ra tôi đang kiệt quệ.</p></div><div class=card><div class=card-head><b>Nữ · tức giận</b><span class=dur>5.6 s</span></div>
-<p class=small>Clip không kèm trong repo (giọng của bên thứ ba): chạy bench/common/pick_refs.py để tải.</p><p class=small>Bà cứ để nước chảy tràn sang nhà tôi, tôi đã nhắc bao nhiêu lần rồi, bà có tai để nghe không vậy?</p></div><div class=card><div class=card-head><b>Nam · trung tính</b><span class=dur>7.1 s</span></div>
-<p class=small>Clip không kèm trong repo (giọng của bên thứ ba): chạy bench/common/pick_refs.py để tải.</p><p class=small>Sản phẩm được đóng gói trong hộp giấy các tông tái chế, bên trong có lớp xốp chống sốc để bảo vệ khi vận chuyển.</p></div><div class=card><div class=card-head><b>Nam · vui</b><span class=dur>9.4 s</span></div>
-<p class=small>Clip không kèm trong repo (giọng của bên thứ ba): chạy bench/common/pick_refs.py để tải.</p><p class=small>Nhìn con chập chững bước đi những bước đầu tiên mà lòng mẹ trào dâng niềm hạnh phúc khó tả, cảm ơn con đã đến bên mẹ thật khỏe mạnh!</p></div><div class=card><div class=card-head><b>Nam · buồn</b><span class=dur>7.6 s</span></div>
-<p class=small>Clip không kèm trong repo (giọng của bên thứ ba): chạy bench/common/pick_refs.py để tải.</p><p class=small>Tôi mất động lực vì làm gì cũng bị chê, bị phủ nhận, và cuối cùng tôi không còn tin vào lựa chọn của chính mình nữa.</p></div><div class=card><div class=card-head><b>Nam · tức giận</b><span class=dur>7.0 s</span></div>
-<p class=small>Clip không kèm trong repo (giọng của bên thứ ba): chạy bench/common/pick_refs.py để tải.</p><p class=small>Tại sao đến giờ này mà hồ sơ vẫn chưa được duyệt, các anh có biết sự chậm trễ này gây thiệt hại bao nhiêu tiền của cho doanh nghiệp chúng tôi không hả?</p></div></div></section>
+<audio controls preload=none src="../refs/nu_trung_tinh_kore.wav"></audio><p class=small>Để sử dụng lò vi sóng an toàn, bạn không nên dùng các vật dụng bằng kim loại và cần đặt thức ăn vào hộp chuyên dụng chịu nhiệt.</p></div><div class=card><div class=card-head><b>Nữ · vui</b><span class=dur>10.0 s</span></div>
+<audio controls preload=none src="../refs/nu_vui_kore.wav"></audio><p class=small>Trời ơi chị hai sinh em bé rồi, thằng cu trộm vía kháu khỉnh đáng yêu quá chừng, cả nhà mình vỡ òa trong hạnh phúc, tôi chính thức được lên chức dì rồi mọi người ơi!</p></div><div class=card><div class=card-head><b>Nữ · buồn</b><span class=dur>8.7 s</span></div>
+<audio controls preload=none src="../refs/nu_buon_kore.wav"></audio><p class=small>Tôi thấy mình già đi nhanh vì lo lắng, vì thất bại, vì gồng gánh, nhưng điều đau nhất là chẳng ai nhận ra tôi đang kiệt quệ.</p></div><div class=card><div class=card-head><b>Nữ · tức giận</b><span class=dur>5.6 s</span></div>
+<audio controls preload=none src="../refs/nu_tuc_gian_kore.wav"></audio><p class=small>Bà cứ để nước chảy tràn sang nhà tôi, tôi đã nhắc bao nhiêu lần rồi, bà có tai để nghe không vậy?</p></div><div class=card><div class=card-head><b>Nam · trung tính</b><span class=dur>7.1 s</span></div>
+<audio controls preload=none src="../refs/nam_trung_tinh_charon.wav"></audio><p class=small>Sản phẩm được đóng gói trong hộp giấy các tông tái chế, bên trong có lớp xốp chống sốc để bảo vệ khi vận chuyển.</p></div><div class=card><div class=card-head><b>Nam · vui</b><span class=dur>9.4 s</span></div>
+<audio controls preload=none src="../refs/nam_vui_charon.wav"></audio><p class=small>Nhìn con chập chững bước đi những bước đầu tiên mà lòng mẹ trào dâng niềm hạnh phúc khó tả, cảm ơn con đã đến bên mẹ thật khỏe mạnh!</p></div><div class=card><div class=card-head><b>Nam · buồn</b><span class=dur>7.6 s</span></div>
+<audio controls preload=none src="../refs/nam_buon_charon.wav"></audio><p class=small>Tôi mất động lực vì làm gì cũng bị chê, bị phủ nhận, và cuối cùng tôi không còn tin vào lựa chọn của chính mình nữa.</p></div><div class=card><div class=card-head><b>Nam · tức giận</b><span class=dur>7.0 s</span></div>
+<audio controls preload=none src="../refs/nam_tuc_gian_charon.wav"></audio><p class=small>Tại sao đến giờ này mà hồ sơ vẫn chưa được duyệt, các anh có biết sự chậm trễ này gây thiệt hại bao nhiêu tiền của cho doanh nghiệp chúng tôi không hả?</p></div></div></section>
 </main>
 <div class=bar><span id=count class=small></span><button id=copy type=button>Copy điểm</button></div>
 <script>

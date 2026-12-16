@@ -94,37 +94,5 @@
   },
   "wer_adj": 0.025,
   "peak_footprint_gb": 6.28
- },
- "f5": {
-  "engine": "f5",
-  "device": "mps",
-  "sample_rate": 24000,
-  "model_gb": 5.45,
-  "peak_ram_gb": 1.89,
-  "load_s": 19.8,
-  "gen_s": 510.1,
-  "audio_s": 150.7,
-  "rtf": 3.385,
-  "est_15min_video_min": 50.8,
-  "wall_s": 536.7,
-  "tests": {
-   "t1_thuyet_minh": 27.81,
-   "t2_hoi_thoai": 14.75,
-   "t3_so_viet_tat": 24.7,
-   "t4_doan_dai": 68.91,
-   "t5_cam_xuc": 16.92,
-   "t6_ngat_nhan": 8.97
-  },
-  "wer": 0.029,
-  "wer_by_test": {
-   "t1_thuyet_minh": 0.008,
-   "t2_hoi_thoai": 0.037,
-   "t3_so_viet_tat": 0.048,
-   "t4_doan_dai": 0.035,
-   "t5_cam_xuc": 0.017,
-   "t6_ngat_nhan": 0.0
-  },
-  "wer_adj": 0.019,
-  "peak_footprint_gb": 8.51
  }
 }

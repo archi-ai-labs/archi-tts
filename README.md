@@ -53,7 +53,7 @@ Video 68 giây, bật tiếng để nghe lời đọc. Không phát được th�
 | ![Mở menu giọng, tìm "kể", nghe mẫu rồi chọn Ngọc Linh](docs/media/voice-picker.gif) | ![Gõ câu, chọn tốc độ Nhanh, bấm Đọc thử, nghe bản đọc](docs/media/try-voice.gif) | ![Thêm vào kịch bản, rồi chép prompt cho Claude](docs/media/script-prompt.gif) |
 | Bấm tên giọng, gõ để tìm (không dấu cũng được), bấm loa để nghe mẫu. | Gõ câu, chỉnh tốc độ, cao độ, âm lượng, bấm **Đọc thử** (⌘↵). | Bấm **+** để gom câu thành kịch bản nhiều giọng, rồi **Sao chép prompt** dán cho Claude. |
 
-Kết quả so sánh 4 engine nằm trong `bench/` (mở `bench/results/index.html` qua `python3 -m http.server --directory bench`).
+Kết quả so sánh VieNeu (giọng có sẵn, clone) và OmniVoice nằm trong `bench/` (mở `bench/results/index.html` qua `python3 -m http.server --directory bench`).
 
 ## Cài đặt (Claude Code)
 

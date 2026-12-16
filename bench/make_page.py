@@ -15,7 +15,6 @@ LABELS = {
     "vieneu_preset": ("VieNeu v3 Turbo · giọng có sẵn", "Ngọc Huyền (nữ) / Phạm Tuyên (nam). Không clone, không đổi cảm xúc."),
     "vieneu_clone": ("VieNeu v3 Turbo · clone", "Clone từ clip tham chiếu bên dưới."),
     "omnivoice": ("OmniVoice VN (g-omnivoice)", "Clone từ clip tham chiếu. MPS, 32 bước."),
-    "f5": ("F5-TTS ViVoice", "Clone từ clip tham chiếu. MPS, 32 bước. License phi thương mại."),
 }
 EMO_VI = {"trung_tinh": "trung tính", "vui": "vui", "buon": "buồn", "tuc_gian": "tức giận"}
 

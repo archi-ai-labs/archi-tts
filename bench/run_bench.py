@@ -35,7 +35,6 @@ ENGINES = {
     "vieneu_preset": {"dir": "vieneu", "args": ["preset"], "hf": ["pnnbao-ump--VieNeu-TTS-v3-Turbo", "OpenMOSS-Team--MOSS-Audio-Tokenizer-Nano-ONNX"]},
     "vieneu_clone": {"dir": "vieneu", "args": ["clone"], "hf": ["pnnbao-ump--VieNeu-TTS-v3-Turbo", "OpenMOSS-Team--MOSS-Audio-Tokenizer-Nano-ONNX"]},
     "omnivoice": {"dir": "omnivoice", "args": [], "hf": ["danhcao--v-omnivoice"]},
-    "f5": {"dir": "f5", "args": [], "hf": ["hynt--F5-TTS-Vietnamese-ViVoice", "charactr--vocos-mel-24khz"]},
 }
 VIENEU_PRESETS = {"nu": "Ngọc Huyền", "nam": "Phạm Tuyên"}
 
