@@ -1,0 +1,7 @@
+target/
+*.wav
+# Generated from private local docs (g2p/corpus.tsv) or by dump_e2e.py: regenerate, do not commit.
+g2p/corpus.tsv
+g2p/ids.tsv
+e2e/
+dist/

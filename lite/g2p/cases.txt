@@ -1,0 +1,50 @@
+Xin chào, đây là Dev Buddy, đọc thử bằng Rust.
+Sáng nay trời Hà Nội se lạnh, nhiệt độ khoảng mười lăm độ.
+Ngày 15/8/2025, giá tăng 12,5%.
+Cuộc họp lúc 9h30 ngày 02-01-2026 tại phòng 301.
+Tổng chi phí là 1.250.000 đồng, tương đương 52,3 USD.
+Anh ấy chạy 10km trong 45 phút, tốc độ 13,3 km/h.
+Nhiệt độ ngoài trời là -5°C, độ ẩm 80%.
+Điện thoại: 0912 345 678, email: minh.test@example.com.
+Truy cập https://github.com/archi-ai-labs để xem mã nguồn.
+Thế kỷ XXI là thế kỷ của trí tuệ nhân tạo.
+Chương IV nói về Chiến tranh thế giới thứ II.
+Mình vừa deploy bản mới lên production, nhớ check log nhé.
+Team đang dùng Kubernetes, Docker và PostgreSQL cho backend.
+Bạn đã thử ChatGPT hay Claude chưa?
+OK.
+Ừ.
+Vâng ạ
+Thật sao?
+Trời ơi, đẹp quá!
+Tôi không biết; có lẽ mai sẽ rõ.
+Hà Nội, TP.HCM và Đà Nẵng là ba thành phố lớn.
+GDP quý III tăng 7,4% so với cùng kỳ.
+Ông Nguyễn Văn A sinh năm 1985, quê ở Nghệ An.
+Mua 3 kg táo, 2 lít sữa và 500 g bột mì.
+Tỉ số trận đấu là 2-1 nghiêng về đội khách.
+Phiên bản v2.3.1 đã sửa lỗi #1024.
+Giá vàng hôm nay: 8,5 triệu đồng/chỉ.
+Từ 8:00 đến 17:30, thứ Hai đến thứ Sáu.
+Hắn cười [cười] rồi bỏ đi.
+[thở dài] Thôi, để mai tính.
+Khụ khụ [hắng giọng], xin phép bắt đầu.
+Nghe xong [chuckle], anh ta gật đầu [sigh].
+Câu này có <|emotion_2|> token sẵn.
+Thẻ lạ [abc] sẽ được đọc như chữ thường.
+Đọc thử...
+Một, hai, ba, bốn, năm, sáu, bảy, tám, chín, mười.
+Số pi xấp xỉ 3,14159.
+Tỷ lệ 1/3 dân số sống ở nông thôn.
+Công thức H2O là nước, CO2 là khí các-bon.
+iPhone 15 Pro Max giá 34.990.000đ.
+Ngày 30/4/1975 là ngày thống nhất đất nước.
+Hẹn gặp lúc 7 giờ tối mai nhé!
+Học sinh lớp 12A1 đạt giải nhất.
+AI, ML và NLP là những từ viết tắt phổ biến.
+Đường Lê Lợi, Q.1, TP.HCM.
+Thời tiết: mưa rào, gió cấp 3-4.
+Nhập mã OTP 482913 để xác nhận.
+Quy mô thị trường đạt 2,5 tỷ USD vào năm 2030.
+Bạn ơi, cho mình hỏi đường ra ga Hà Nội với.
+Xin cảm ơn quý vị đã lắng nghe.
